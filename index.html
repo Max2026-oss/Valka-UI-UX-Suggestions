@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valka Dog Food — Website Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF7; --panel:#F3EFE7; --ink:#161D18; --ink2:#3A423C;
+  --muted:#6E726B; --line:#DCD7CC; --line2:#E7E3D9;
+  --raw:#9E2B22; --raw-tint:#F4E3E0; --forest:#2C4A3A; --forest-tint:#E2EAE3;
+  --amber:#92660F; --amber-tint:#F2E9D5;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--raw);text-decoration:none}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:2px}
+
+/* ---- shell / layout ---- */
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:268px 1fr;gap:0;align-items:start}
+.main{min-width:0;padding:0 46px 0 50px;border-left:1px solid var(--line)}
+
+/* ---- sidebar ---- */
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:30px 26px 40px;display:flex;flex-direction:column;gap:22px}
+.side-brand{display:flex;flex-direction:column;gap:16px}
+.client{display:inline-flex;align-items:center;align-self:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 16px;min-height:56px}
+.client img{height:34px;width:auto;max-width:190px;display:block;object-fit:contain}
+.client .fallback{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:20px;color:var(--ink);line-height:.95}
+.client .fallback small{display:block;font-family:var(--mono);font-weight:500;font-size:9px;letter-spacing:.24em;color:var(--forest);margin-top:4px}
+.prepby{display:flex;align-items:center;gap:10px}
+.prepby .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.itg{display:inline-flex;background:#0D0D0D;border-radius:9px;padding:9px 13px}
+.itg img{height:19px;width:auto;display:block}
+.side-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  padding-top:18px;border-top:1px solid var(--line)}
+.toc{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.toc-top{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:6px 8px;border-radius:7px}
+.toc-part{margin-top:10px}
+.toc-h{display:flex;gap:9px;align-items:baseline;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);
+  padding:7px 8px;border-radius:7px;line-height:1.2}
+.toc-h .pn{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--raw)}
+.toc-sub{list-style:none;margin:2px 0 0;padding:0 0 0 6px;border-left:1px solid var(--line2);margin-left:11px}
+.toc-sub li a{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;padding:5px 8px;border-radius:6px}
+.toc a:hover{background:var(--panel);color:var(--ink)}
+.toc a.active{background:var(--ink);color:var(--paper)}
+.toc a.active .pn{color:#e07a6f}
+.toc-h.active-parent{color:var(--raw)}
+
+/* ---- cover ---- */
+.cover{padding:48px 0 34px;border-bottom:1px solid var(--line)}
+.cover .eyebrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.98;
+  font-size:clamp(38px,6vw,68px);margin:18px 0 0}
+.cover .tagline{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--forest);margin-top:10px}
+.cover .dek{font-size:18px;color:var(--ink2);max-width:64ch;margin:20px 0 0}
+.scope{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:30px 0 0;background:#fff}
+.scope div{padding:18px 20px}.scope div+div{border-left:1px solid var(--line)}
+.scope h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.scope p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.toc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 0}
+.toc-card{border:1px solid var(--line);border-radius:11px;padding:18px;background:#fff;border-top:3px solid var(--raw);text-decoration:none;display:block}
+.toc-card:nth-child(2){border-top-color:var(--amber)}.toc-card:nth-child(3){border-top-color:var(--forest)}
+.toc-card .pn{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.toc-card h4{font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);margin:6px 0 6px;letter-spacing:-.01em}
+.toc-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* ---- part header ---- */
+.part{scroll-margin-top:18px}
+.part-head{padding:54px 0 8px}
+.part-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--raw)}
+.part-head h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:clamp(30px,4.4vw,46px);margin:10px 0 0;line-height:1}
+.part-head .pdek{font-size:17px;color:var(--ink2);max-width:64ch;margin:16px 0 0}
+
+section{padding:30px 0}
+.sec-label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---- summary ---- */
+.summary{background:var(--ink);color:var(--paper);border-radius:14px;padding:32px 32px 8px}
+.summary h3{font-family:var(--display);font-weight:700;font-size:23px;margin:0 0 4px;letter-spacing:-.01em}
+.summary p.sub{color:#b9c2bb;margin:0 0 20px;font-size:14.5px}
+.summary ol{list-style:none;counter-reset:t;margin:0;padding:0}
+.summary li{counter-increment:t;display:flex;gap:16px;padding:16px 0;border-top:1px solid #2c352e}
+.summary li::before{content:counter(t);font-family:var(--mono);font-weight:600;color:#e07a6f;font-size:14px;padding-top:2px;flex:0 0 auto}
+.summary li b{color:#fff;font-weight:600}.summary li span{color:#cfd6cf}
+
+/* ---- finding cards ---- */
+.find{display:grid;grid-template-columns:168px 1fr;background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden;scroll-margin-top:18px;
+  transition:box-shadow .18s,transform .18s}
+.find:hover{box-shadow:0 14px 34px -22px rgba(22,29,24,.5);transform:translateY(-1px)}
+.find.high{border-left-color:var(--raw)}.find.med{border-left-color:var(--amber)}.find.low{border-left-color:var(--forest)}
+.rail{padding:22px 18px;border-right:1px solid var(--line2);background:var(--panel)}
+.fid{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--ink2);font-weight:600}
+.chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:4px 9px;border-radius:999px;margin:13px 0 0}
+.chip.high{background:var(--raw-tint);color:var(--raw)}.chip.med{background:var(--amber-tint);color:var(--amber)}.chip.low{background:var(--forest-tint);color:var(--forest)}
+.effort{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}.effort b{color:var(--ink2);font-weight:600}
+.fbody{padding:22px 26px}
+.fbody h4{font-family:var(--display);font-weight:700;font-size:19.5px;letter-spacing:-.01em;margin:0 0 14px;line-height:1.25}
+.row{margin:0 0 13px}.row:last-child{margin-bottom:0}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px;font-weight:600}
+.row p{margin:0;font-size:15.5px;line-height:1.6}.row.impact p{color:var(--ink2)}
+.row.seo{margin-top:15px;padding:11px 14px;background:var(--forest-tint);border-radius:8px}
+.row.seo .tag{color:var(--forest)}.row.seo p{font-size:14.5px;color:#223a2e}
+
+/* ---- table ---- */
+.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel);font-weight:600}
+tr:last-child td{border-bottom:0}
+td .where{font-family:var(--mono);font-size:12px;color:var(--ink2)}.dest{color:var(--muted);font-size:12.5px}
+.flag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.03em}
+.flag.bad{color:var(--raw)}.flag.ok{color:var(--forest)}.flag.warn{color:var(--amber)}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--line);padding:34px 0 60px;margin-top:30px;color:var(--muted);font-size:13.5px}
+footer .frow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+footer .fprep{display:flex;align-items:center;gap:11px}
+footer .fprep .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+footer .itg{padding:8px 12px}footer .itg img{height:16px}
+footer a{color:var(--ink2)}
+
+@media (max-width:900px){
+  html{scroll-behavior:smooth}
+  .shell{grid-template-columns:1fr}
+  .main{border-left:0;padding:0 20px}
+  .side{position:static;height:auto;overflow:visible;border-bottom:1px solid var(--line);padding:24px 20px;gap:16px}
+  .side-kicker{padding-top:14px}
+  .toc-sub{display:none}
+  .toc{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .toc-part{margin-top:0}
+  .toc-cards{grid-template-columns:1fr}
+  .scope{grid-template-columns:1fr}.scope div+div{border-left:0;border-top:1px solid var(--line)}
+  .find{grid-template-columns:1fr}
+  .rail{display:flex;align-items:center;flex-wrap:wrap;gap:14px;border-right:0;border-bottom:1px solid var(--line2);padding:14px 18px}
+  .chip,.effort{margin:0}
+  .summary{padding:24px 18px 6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{
+  html{scroll-behavior:auto}
+  .shell{display:block}.side{display:none}.main{border:0;padding:0}
+  body{background:#fff;font-size:11pt}
+  .summary{background:#fff;color:#000;border:1px solid #000}.summary li{border-top:1px solid #999}
+  .summary li b,.summary li span,.summary li::before{color:#000}.summary p.sub{color:#333}
+  .find,.summary,.tbl-wrap,.scope,.toc-card,.part{break-inside:avoid;box-shadow:none}.find:hover{transform:none}
+  .itg{background:#0D0D0D!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:#000}.row.seo{background:#f2f2f2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .part-head{padding-top:24px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="side-brand">
+      <a class="client" href="https://www.valkaraw.com/" aria-label="Valka Dog Food">
+        <img src="https://www.valkaraw.com/cdn/shop/files/valka_raw_NEW_LOGO.png?width=520" alt="Valka Dog Food" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback" style="display:none">Valka<small>Dog Food</small></span>
+      </a>
+      <div class="prepby"><span class="lbl">Prepared by</span><span class="itg"><img src="data:image/png;base64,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" alt="ITGeeks"></span></div>
+    </div>
+    <div class="side-kicker">Store audit</div>
+    <nav class="toc" aria-label="Contents"><a href="#overview" class="toc-top">Overview</a><div class="toc-part"><a href="#part-cta" class="toc-h" id="lnk-part-cta"><span class="pn">1</span> Calls to Action</a></div><div class="toc-part"><a href="#part-cro" class="toc-h" id="lnk-part-cro"><span class="pn">2</span> Conversion Improvements</a></div><div class="toc-part"><a href="#part-ux" class="toc-h" id="lnk-part-ux"><span class="pn">3</span> Website Experience</a></div></nav>
+  </aside>
+
+  <main class="main">
+    <div class="cover" id="overview" data-spy>
+      <div class="eyebrow"><span>Store audit</span><span>valkaraw.com</span></div>
+      <h1>Website Audit</h1>
+      <p class="tagline">Raw Nutrition. Real Value.</p>
+      <p class="dek">A hands-on review of the Valka Dog Food store, in plain language. It's organised into three parts — the buttons that guide visitors, the things affecting whether they buy, and how the site is organised and feels to use. Use the index to jump to any point.</p>
+      <div class="scope">
+        <div><h3>How this was done</h3><p>Based on a hands-on review of the live website — the homepage, product page, shop page, affiliate page and contact page. Every point refers to something actually on the site.</p></div>
+        <div><h3>What we couldn't check</h3><p>The cart and checkout couldn't be tested because every product size is sold out, and a real-phone check and a formal speed test are still to do. These are noted where they come up.</p></div>
+      </div>
+      <div class="toc-cards"><a class="toc-card" href="#part-cta"><span class="pn">Part 1</span><h4>Calls to Action</h4><p>8 recommendations</p></a><a class="toc-card" href="#part-cro"><span class="pn">Part 2</span><h4>Conversion Improvements</h4><p>9 recommendations</p></a><a class="toc-card" href="#part-ux"><span class="pn">Part 3</span><h4>Website Experience</h4><p>11 recommendations</p></a></div>
+    </div>
+    
+<div class="part" id="part-cta" data-spy>
+  <div class="part-head">
+    <p class="part-eyebrow">Part 1 · Calls to Action</p>
+    <h2>Calls to Action</h2>
+    <p class="pdek">A “call to action” is any button or link that asks a visitor to do something — buy, sign up, or get in touch. This part lists every one of them on the site and shows how to make “buy” the clear, obvious choice, while keeping the separate paths for shoppers, breeders and affiliates tidy.</p>
+  </div>
+  <section><div class="summary"><h3>The most important fixes</h3><p class="sub">Listed in order of impact — the change that makes the biggest difference comes first.</p><ol><li><span><b>Make “buy” the one clear action</b> — there is currently no working way to purchase on the site.</span></li><li><span><b>Stop the affiliate sign-up button appearing on every page</b> — it sits above your product everywhere.</span></li><li><span><b>Put a real “Add to cart” button on the product and homepage</b> — today the product is just a clickable name, and the buy box is sold out.</span></li><li><span><b>Send breeders to buy in bulk, not to affiliate sign-up</b> — your best repeat customers are being pointed the wrong way.</span></li><li><span><b>Swap the homepage “Contact Us” button for a “Shop” button</b> — and use the same wording for “buy” everywhere.</span></li></ol></div></section>
+  
+<section><p class="sec-label">Every button and link on the site today</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Where it is</th><th>Button or link</th><th>Where it leads</th><th>The issue</th></tr></thead>
+<tbody>
+<tr><td class="where">Top menu (all pages)</td><td>Home · Shop · Affiliate Program · Contact · Log in</td><td class="dest">around the site</td><td><span class="flag warn">affiliate sign-up sits in the main menu</span></td></tr>
+<tr><td class="where">Block at the top of nearly every page</td><td>“Apply now” / “Log in”</td><td class="dest">affiliate sign-up</td><td><span class="flag bad">shows on every page, above the product</span></td></tr>
+<tr><td class="where">Homepage banner</td><td>“Shop All Valka Products Now”</td><td class="dest">shop page</td><td><span class="flag warn">an extra step before the product</span></td></tr>
+<tr><td class="where">Homepage — about section</td><td>“Contact Us”</td><td class="dest">contact form</td><td><span class="flag warn">sends interested people to a form</span></td></tr>
+<tr><td class="where">Homepage — breeders section</td><td>“Join Valka's community of breeders!”</td><td class="dest">affiliate sign-up</td><td><span class="flag bad">points buyers to sign-up, not to buy</span></td></tr>
+<tr><td class="where">Homepage &amp; shop — product tile</td><td>the product name (a link)</td><td class="dest">product page</td><td><span class="flag bad">no “Add to cart” button</span></td></tr>
+<tr><td class="where">Product page</td><td>size buttons · quantity · “Add to cart”</td><td class="dest">cart</td><td><span class="flag bad">every size is sold out</span></td></tr>
+<tr><td class="where">Footer</td><td>“Subscribe to our emails” · Privacy policy</td><td class="dest">—</td><td><span class="flag warn">no reason given to sign up</span></td></tr>
+<tr><td class="where">Cart panel</td><td>Check out · View cart · Continue shopping</td><td class="dest">checkout</td><td><span class="flag ok">present</span></td></tr>
+</tbody></table></div></section>
+
+  <section><p class="sec-label">Recommendations</p>
+    <article class="find high" id="cta-1" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-1</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Low–Medium · restocking is the main task; adding the button is a quick setting</span>
+      </div>
+      <div class="fbody">
+        <h4>There is no working way to buy anything</h4>
+        <div class="row"><span class="tag">What we found</span><p>Nothing on the site can actually be bought right now. On the homepage and shop page the product is shown as a clickable <em>name</em> only — there's no “Add to cart” button. On the product page, all three sizes say “sold out or unavailable”, so the “Add to cart” button can't be used.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Once a size is back in stock, show one clear “Add to cart” button, worded the same way everywhere: a real button on the product tile (homepage and shop page) and a bold, easy-to-reach button on the product page that stays visible as people scroll.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>It's the difference between a store that can take orders and one that can't. A single, obvious “buy” button is the biggest driver of sales for a shop like this.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>Make sure the product's stock status and price are correct in the background information Google reads, so your search listing doesn't show the product as out of stock.</p></div>
+      </div>
+    </article>
+    <article class="find high" id="cta-2" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-2</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Low · a visibility setting in the theme</span>
+      </div>
+      <div class="fbody">
+        <h4>An affiliate “Apply now” button appears on every page, above your product</h4>
+        <div class="row"><span class="tag">What we found</span><p>A block headed “Affiliate programme”, with an “Apply now” button, shows at the very top of nearly every page — homepage, product, shop and contact. So the first button most visitors see is an invitation to become an affiliate, not to buy.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Show this block only on the Affiliate Program page. Everywhere else, make affiliate sign-up a smaller, secondary link — for example, in the footer.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Shoppers see “buy” first instead of a recruitment ad, and your product no longer has to compete with an unrelated button right above it.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>It also removes the same off-topic heading that's currently repeated on every page, which confuses search engines about what each page is about.</p></div>
+      </div>
+    </article>
+    <article class="find med" id="cta-3" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-3</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · one link change</span>
+      </div>
+      <div class="fbody">
+        <h4>The main homepage button takes an extra step to reach the product</h4>
+        <div class="row"><span class="tag">What we found</span><p>The big homepage button, “Shop All Valka Products Now”, leads to a shop page that contains a single product. Since there's only one product, that's an extra click before someone reaches the thing they can buy.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Point that button straight to the product page, with wording like “Shop the Deluxe Mix”.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>One fewer step between landing on the site and buying, so fewer people drop off on the way.</p></div>
+        
+      </div>
+    </article>
+    <article class="find high" id="cta-4" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-4</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Low · wording and link change</span>
+      </div>
+      <div class="fbody">
+        <h4>The breeders section sends people to sign up as affiliates instead of buying in bulk</h4>
+        <div class="row"><span class="tag">What we found</span><p>In the “Dog Food for Breeders” section, the only button is “Join Valka's community of breeders!”, which leads to the affiliate sign-up. Breeders — who tend to buy a lot, repeatedly — are being asked to become affiliates rather than to place an order.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Give breeders a “buy” button instead — for example “Shop bulk (38 lb)” going to the product, or a short bulk-enquiry form. Keep affiliate sign-up as a separate, clearly labelled option.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Turns your most valuable visitors into paying customers, and keeps “buy” and “become an affiliate” from being muddled together.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="cta-5" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-5</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · wording and link change</span>
+      </div>
+      <div class="fbody">
+        <h4>The homepage's main prompt is “Contact Us”</h4>
+        <div class="row"><span class="tag">What we found</span><p>In the homepage's about section, the button is “Contact Us”, which sends interested visitors to a contact form instead of toward the product.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Replace it with a buy- or learn-focused button such as “See what's in the mix” (to the product) or “Shop now”. Keep “Contact” for genuine support, in the menu and footer.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Keeps people moving toward a purchase rather than into a form most won't complete.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="cta-6" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-6</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · wording cleanup</span>
+      </div>
+      <div class="fbody">
+        <h4>Button wording is inconsistent, and “buy” is never worded the same way twice</h4>
+        <div class="row"><span class="tag">What we found</span><p>Button labels vary in tone and clarity (“Shop All Valka Products Now”, “Join Valka's community of breeders!”, “Contact Us”), and the buy action isn't worded consistently anywhere.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Choose one set of words and stick to it: “Add to cart” / “Shop the Deluxe Mix” for buying, “Subscribe &amp; save” for repeat delivery, “Bulk for breeders”, and “Become an affiliate”. Use the same wording for the same action throughout.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Visitors understand each button at a glance, which makes them more likely to click — and makes your results easier to measure later.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="cta-7" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-7</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · setup on the product page and footer</span>
+      </div>
+      <div class="fbody">
+        <h4>Helpful prompts are missing: a repeat-delivery choice, reassurance, and a reason to give an email</h4>
+        <div class="row"><span class="tag">What we found</span><p>The product page mentions a recurring/subscription charge in its fine print, but there's no clear “one-time” or “subscribe &amp; save” choice. There's also no reassurance near the buy button (such as delivery info or a guarantee), and the email sign-up (“Subscribe to our emails”) gives no reason to join.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add a simple “one-time” or “subscribe &amp; save” choice with the saving shown, add small reassurance links beside the buy button (delivery, guarantee), and give the email sign-up a reason — for example “Get 10% off your first delivery”.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Captures repeat customers, reassures people who are on the fence, and grows your email list.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="cta-8" data-spy data-part="#part-cta">
+      <div class="rail">
+        <span class="fid">CTA-8</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · best confirmed on a real phone</span>
+      </div>
+      <div class="fbody">
+        <h4>The buy button needs to stand out and be easy to tap on a phone</h4>
+        <div class="row"><span class="tag">What we found</span><p>The buy action currently sits below the affiliate and log-in buttons, and the product tile on the homepage and shop page has nothing to tap at all. We couldn't fully confirm the button's colour and size on a real phone from the page's code.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Make the buy button the most eye-catching thing on each page, large enough to tap easily on a phone, full-width on mobile, and never placed below the affiliate button. On phones, keep an “Add to cart” bar fixed at the bottom of the product page.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>More sales from phone visitors, and one clear main action on every screen.</p></div>
+        
+      </div>
+    </article></section>
+  
+</div>
+<div class="part" id="part-cro" data-spy>
+  <div class="part-head">
+    <p class="part-eyebrow">Part 2 · Conversion Improvements</p>
+    <h2>Conversion Improvements</h2>
+    <p class="pdek">These are the things getting in the way of a sale, and the trust questions a first-time buyer needs answered. “Conversion” simply means turning a visitor into a buyer. They're split into quick wins and bigger changes, with a simple plan for measuring what works.</p>
+  </div>
+  <section><div class="summary"><h3>The most important fixes</h3><p class="sub">Listed in order of impact — the change that makes the biggest difference comes first.</p><ol><li><span><b>Get the product back in stock (or add a waitlist)</b> — all three sizes currently show “sold out or unavailable”, so no one can order.</span></li><li><span><b>Make clear whether it's a one-time order or a subscription</b> — the page mentions a recurring charge but offers no clear choice.</span></li><li><span><b>Add customer reviews and other proof</b> — there are no reviews, ratings or testimonials anywhere.</span></li><li><span><b>Add delivery information</b> — delivery is the main promise, yet there's no cost, area or timing shown.</span></li><li><span><b>Add more product detail and clearer pricing</b> — one photo, a short paragraph, and a price that jumps from $16.99 to nearly $200 with no explanation.</span></li></ol></div></section>
+  
+  <section><p class="sec-label">Recommendations</p>
+    <article class="find high" id="cro-1" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-1</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Low–Medium · restocking, plus a small page change</span>
+      </div>
+      <div class="fbody">
+        <h4>All three product sizes are sold out</h4>
+        <div class="row"><span class="tag">What we found</span><p>On the product page, every size — 2 lb, 10 lb and 38 lb — shows “sold out or unavailable”. At the same time, the shop page's filter counts the product as “in stock”, so visitors get two conflicting messages.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Restock the product. If it's genuinely unavailable for a while, replace the dead buy box with a “Notify me when it's back” email sign-up and an honest return date. Make the shop page and product page agree on whether it's available.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Either you can take orders again, or you capture interested buyers instead of losing them — and you remove a contradiction that makes the store look unreliable.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>Keep the stock status accurate in the product information Google reads; staying “out of stock” can quietly drop your product from search results.</p></div>
+      </div>
+    </article>
+    <article class="find high" id="cro-2" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-2</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · subscription tool and product-page setup</span>
+      </div>
+      <div class="fbody">
+        <h4>It's unclear whether you're buying once or signing up to a subscription</h4>
+        <div class="row"><span class="tag">What we found</span><p>The buy area shows fine print agreeing to a recurring charge (“a deferred, subscription, or recurring purchase…”), but there's no visible way to choose between a one-time order and a subscription, and no delivery frequency or saving shown.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add a clear choice — “One-time” or “Subscribe &amp; save” — with the delivery frequency and the discount shown. Attach the recurring fine print only to the subscription option, and state how to cancel in plain words.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Removes a big hesitation at the exact moment of buying, and lets you earn repeat income without anyone feeling caught out.</p></div>
+        
+      </div>
+    </article>
+    <article class="find high" id="cro-3" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-3</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · a reviews tool, plus gathering testimonials</span>
+      </div>
+      <div class="fbody">
+        <h4>There are no reviews or other proof</h4>
+        <div class="row"><span class="tag">What we found</span><p>There are no reviews, star ratings, testimonials or customer numbers anywhere. Someone switching their dog to raw food for the first time has nothing to reassure them.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Turn on a reviews tool, add a handful of early customer and breeder testimonials, show star ratings on the product, and add a simple “trusted by breeders” line on the homepage.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>For a new food brand, reviews are one of the strongest ways to build trust — they lift both the number of orders and the average order size.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>Star ratings can also appear directly in Google search results.</p></div>
+      </div>
+    </article>
+    <article class="find high" id="cro-4" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-4</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · a new page plus a short product-page note</span>
+      </div>
+      <div class="fbody">
+        <h4>There is no delivery information</h4>
+        <div class="row"><span class="tag">What we found</span><p>“Affordable Raw Dog Food Delivery” is your headline promise, yet there's nothing about delivery cost, the areas you cover, how long it takes, or how raw food is kept cold on the way. The footer only links to a privacy policy — no shipping or returns policy.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add a Delivery page and a short delivery summary in the buy box (cost, areas, speed, and how it's kept frozen/cold), and publish a shipping policy and a returns/refund policy in the footer.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Answers the single biggest question people have about ordering fresh food online, which means fewer abandoned carts and fewer support emails.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>A delivery and FAQ page also helps you show up for searches like “raw dog food delivery”.</p></div>
+      </div>
+    </article>
+    <article class="find med" id="cro-5" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-5</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · writing and photography</span>
+      </div>
+      <div class="fbody">
+        <h4>Very little product detail, and only one photo</h4>
+        <div class="row"><span class="tag">What we found</span><p>The product page has one photo (of the packaging) and about two short paragraphs — a line about the four-protein mix and how much to feed. There's no ingredient list, no information on where it comes from, no comparison with kibble, no storage guidance, and no photos of the actual food or a dog.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add more photos (the food, the ingredients, the pack in use, a happy dog) and expand the page into clear sections: what's in it, where it comes from, why raw, how much to feed (as a table), and how to store it.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>People who understand what they're buying are more likely to buy and less likely to return it — and it backs up the “premium quality, fair price” message.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>More original text and labelled photos also help the product rank better in search.</p></div>
+      </div>
+    </article>
+    <article class="find med" id="cro-6" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-6</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · a display change on the product page</span>
+      </div>
+      <div class="fbody">
+        <h4>The price is confusing</h4>
+        <div class="row"><span class="tag">What we found</span><p>The product shows “From $16.99”, while the shop page's price filter reveals the top price is actually $199.99. The jump between sizes is never explained, and the “price per unit” line is blank.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Show the price for each size and a price-per-pound, and explain the range up front. Frame it against the more expensive premium brand you sit just below.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Removes price uncertainty, supports the “real value” message, and nudges people toward the bigger sizes.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="cro-7" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-7</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · a short guarantee and guide</span>
+      </div>
+      <div class="fbody">
+        <h4>Nothing reduces the risk of trying it</h4>
+        <div class="row"><span class="tag">What we found</span><p>There's nothing to reassure a first-time buyer — no satisfaction guarantee, no money-back offer, and no help switching a dog over to raw.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add a clear guarantee near the buy button (for example a first-bag or transition guarantee) and a short guide on switching a dog to raw.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Lowers the risk people feel when trying something new, which lifts first orders.</p></div>
+        
+      </div>
+    </article>
+    <article class="find low" id="cro-8" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-8</span>
+        <span class="chip low">Low priority</span>
+        <span class="effort"><b>Effort</b><br>Low · a small template fix</span>
+      </div>
+      <div class="fbody">
+        <h4>The product name is shown twice</h4>
+        <div class="row"><span class="tag">What we found</span><p>“Valka Deluxe Mix” appears twice on the product page and twice on each product tile.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Remove the duplicate so the name appears once.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>A cleaner, less confusing page.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="cro-9" data-spy data-part="#part-cro">
+      <div class="rail">
+        <span class="fid">CRO-9</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>— · re-check after restocking</span>
+      </div>
+      <div class="fbody">
+        <h4>We couldn't test the cart and checkout</h4>
+        <div class="row"><span class="tag">What we found</span><p>Because every size is sold out, we couldn't add anything to the cart or go through checkout. The cart panel and its buttons (“Check out”, “View cart”, “Continue shopping”) are there, and the payment options shown — Shop Pay, Apple Pay, Google Pay and PayPal — look enabled. But we couldn't confirm how shipping costs, the subscription, and payment actually behave at checkout.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Re-check the cart and checkout once a size can be bought: confirm the one-tap payment options work, shipping costs show correctly, and the subscription behaves as expected.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Makes sure there are no surprises at the final step once the fixes above are in place.</p></div>
+        
+      </div>
+    </article></section>
+  
+<section id="cro-plan" data-spy data-part="#part-cro"><p class="sec-label">A simple plan to measure what works</p>
+<div class="find low" style="scroll-margin-top:18px"><div class="rail"><span class="fid">PLAN</span><span class="chip low">Groundwork</span><span class="effort"><b>Links to</b><br>your analytics setup later</span></div>
+<div class="fbody">
+<div class="row"><span class="tag">Set up tracking</span><p>Record the key steps in Google Analytics and Shopify — product viewed, added to cart, checkout started, and order placed — plus affiliate “Apply now” clicks and email sign-ups, tracked separately so shopping and recruitment don't get mixed together.</p></div>
+<div class="row"><span class="tag">Get a baseline first</span><p>Before changing anything, write down today's numbers: how many product viewers add to cart, how many of those start checkout, how many finish, your overall sale rate, your average order value, and your email sign-up rate.</p></div>
+<div class="row"><span class="tag">Change one thing at a time</span><p>Don't run experiments while the store can't take orders. After restocking, make changes one at a time, in this order: (1) the clear buy button; (2) the one-time vs subscribe wording; (3) reviews on or off; (4) the delivery summary in the buy box; (5) the guarantee.</p></div>
+<div class="row impact"><span class="tag">Read the results simply</span><p>With early, low traffic, compare before-and-after rather than running complicated split-tests, and look for clear changes in the right direction. Keep an eye on stock status, any “add to cart” errors, and whether phone visitors buy as readily as desktop visitors.</p></div>
+</div></div></section>
+
+</div>
+<div class="part" id="part-ux" data-spy>
+  <div class="part-head">
+    <p class="part-eyebrow">Part 3 · Website Experience (UX)</p>
+    <h2>Website Experience</h2>
+    <p class="pdek">How the site is organised and how it feels to use — the menu, the order of the homepage, the product page, phones, speed, the pages that are missing, and the footer. (“UX” just means user experience: how easy and pleasant the site is to use.)</p>
+  </div>
+  <section><div class="summary"><h3>The most important fixes</h3><p class="sub">Listed in order of impact — the change that makes the biggest difference comes first.</p><ol><li><span><b>Remove the affiliate block from the top of every page</b> — it pushes your real content down and repeats the same heading site-wide.</span></li><li><span><b>Reorganise the menu around shopping</b> — add About, Why Raw, Delivery and FAQ; move Affiliate Program lower.</span></li><li><span><b>Reorder the homepage to lead with the product</b> — right now the product sits near the bottom.</span></li><li><span><b>Complete the footer</b> — today it only links to a privacy policy.</span></li><li><span><b>Fix the name and spelling inconsistencies</b> — “Valka Raw” vs “Valka Dog Food”, “programme” vs “Program”, “Collabs”.</span></li></ol></div></section>
+  
+  <section><p class="sec-label">Recommendations</p>
+    <article class="find high" id="ux-1" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-1</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Low · a visibility setting in the theme</span>
+      </div>
+      <div class="fbody">
+        <h4>An affiliate block appears at the top of every page</h4>
+        <div class="row"><span class="tag">What we found</span><p>A section headed “Affiliate programme” (with “Apply now”, a log-in link, an image and a “Partnership opportunities” heading) appears at the very top of the content on every page — homepage, product, shop, contact and privacy — and shows up twice on the Affiliate Program page itself. The result is the same off-topic heading repeated across the whole site, pushing each page's real content down.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Show this section only on the Affiliate Program page. On every other page, let the main heading be what the page is actually about — the product name on the product page, and the page's own title elsewhere.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Each page becomes clearer and less cluttered, with its real content at the top — a big improvement for both visitors and search engines.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>Google then sees one clear, relevant heading per page instead of the same heading repeated everywhere.</p></div>
+      </div>
+    </article>
+    <article class="find high" id="ux-2" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-2</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · menu change, plus a few new pages</span>
+      </div>
+      <div class="fbody">
+        <h4>The menu doesn't match how people shop</h4>
+        <div class="row"><span class="tag">What we found</span><p>The top menu is only Home, Shop, Affiliate Program and Contact (plus Log in). That gives affiliate recruitment the same prominence as shopping, and there's no About, Why Raw, Delivery or FAQ for people researching raw food.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Reorganise the menu around buying: Shop, Why Raw, Delivery, FAQ, About (with Contact in a secondary spot), and move Affiliate Program to the footer. Since there's one product, “Shop” can go straight to it.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>The menu matches how people actually move through the site, surfaces the information they need to decide, and stops over-promoting affiliate sign-up.</p></div>
+        
+      </div>
+    </article>
+    <article class="find high" id="ux-3" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-3</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · reorder sections and tidy the copy</span>
+      </div>
+      <div class="fbody">
+        <h4>The homepage leads with the wrong things</h4>
+        <div class="row"><span class="tag">What we found</span><p>After the affiliate block, the homepage runs: banner → about text → a breeders section (which links to affiliate sign-up) → and finally a single product tile near the bottom. The one thing you sell is low on the page, the breeders section points to sign-up, and there's very little text overall.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Reorder it to: banner with a value message and one buy button → the product and its benefits → why raw → reviews and proof → bulk for breeders → delivery → email sign-up. Lead with the product, not the affiliate or contact buttons.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Puts your offer front and centre, for a stronger first impression and a clearer path to buying.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="ux-4" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-4</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · a menu link plus a theme tweak</span>
+      </div>
+      <div class="fbody">
+        <h4>A full shop page sits in front of a single product</h4>
+        <div class="row"><span class="tag">What we found</span><p>The shop page holds one product but still shows a full set of filters and sorting — availability, a price filter that reveals a top price of $199.99, and a long sort menu. For one product, that's needless clutter between the homepage and the product.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Send shoppers straight to the product, and hide the filters and sorting while there's only one product. Bring them back if the range grows.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>A shorter, simpler path to buying.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="ux-5" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-5</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · theme and content</span>
+      </div>
+      <div class="fbody">
+        <h4>The product page is harder to use than it should be</h4>
+        <div class="row"><span class="tag">What we found</span><p>It has a single photo with no other views, the product name shown twice, sold-out size buttons with no explanation, recurring-charge fine print with no clear option to go with it, and the feeding amounts written as one long run-on sentence.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add more photos, remove the duplicate name, explain the sold-out status with a restock note, add the clear one-time/subscribe choice, and turn the feeding amounts into a simple table by size and life stage.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>A clearer, more trustworthy product page that's easier to act on.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="ux-6" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-6</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · best confirmed on real phones</span>
+      </div>
+      <div class="fbody">
+        <h4>On phones, the product is probably buried</h4>
+        <div class="row"><span class="tag">What we found</span><p>We couldn't test on a real phone here, but the layout suggests a problem: the affiliate block and a repeated menu push the product well down the screen, and the product tile has nothing to tap to buy.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>On phones, put the product and one buy button near the top, keep an “Add to cart” bar fixed at the bottom of the product page, make buttons easy to tap, and tidy the menu — then check it on real phones.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Most visitors are on phones, so this protects the majority of your potential sales.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="ux-7" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-7</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · image cleanup</span>
+      </div>
+      <div class="fbody">
+        <h4>Large images may slow the homepage down</h4>
+        <div class="row"><span class="tag">What we found</span><p>The homepage loads several very large photos — the main banner images are far bigger than they need to be — and mixes image formats. Big images can make a page, especially the main banner, slow to appear, particularly on phones.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Use properly sized, compressed images in modern formats, and load images further down the page only as people scroll. Run a free page-speed test (such as Google PageSpeed Insights) for a starting score.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Faster pages feel better to use and tend to rank better in search.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>Page speed is one of the things Google considers for ranking; this connects to the analytics work planned for later.</p></div>
+      </div>
+    </article>
+    <article class="find high" id="ux-8" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-8</span>
+        <span class="chip high">High priority</span>
+        <span class="effort"><b>Effort</b><br>Medium · a few new pages</span>
+      </div>
+      <div class="fbody">
+        <h4>Key pages are missing: About, Why Raw, FAQ, Delivery</h4>
+        <div class="row"><span class="tag">What we found</span><p>There's no About, Why Raw, FAQ or Delivery page. The homepage's about text is a few sentences, and the affiliate and contact pages are only about sixty words each — so someone researching raw feeding finds very little to go on.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Create About, Why Raw (benefits, switching over, safety), Delivery, and FAQ pages, and link them from the menu, footer and product page.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Answers buyers' questions, builds credibility, and supports the premium-value story.</p></div>
+        <div class="row seo"><span class="tag">Search visibility note</span><p>These pages also help you show up for raw-feeding and delivery searches, and give your pages helpful links to one another.</p></div>
+      </div>
+    </article>
+    <article class="find med" id="ux-9" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-9</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low–Medium · build out the footer</span>
+      </div>
+      <div class="fbody">
+        <h4>The footer is missing important links</h4>
+        <div class="row"><span class="tag">What we found</span><p>The footer has only an email sign-up, payment icons, and a single “Privacy policy” link — no shipping, returns, terms, contact, FAQ, about or social links.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Build a proper footer grouped into Shop / Company (About, Affiliate) / Help (Contact, FAQ, Delivery) / Policies (Shipping, Returns, Terms, Privacy), plus social links, and give the email box a clear reason to sign up and a labelled button.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>These are the links people expect to find; having them makes the store feel complete and trustworthy.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="ux-10" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-10</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low · copy and label cleanup</span>
+      </div>
+      <div class="fbody">
+        <h4>Names and spellings are inconsistent</h4>
+        <div class="row"><span class="tag">What we found</span><p>The text says “At Valka Raw…” while the brand and footer say “Valka Dog Food” and the web address is valkaraw.com. The affiliate area is called three different things — “Affiliate Program” in the menu, “Affiliate programme” (British spelling) as a heading, and “Collabs” as the page title. The product's web address says “premium-mix” while the product is named “Deluxe Mix”, and the product page's browser-tab title has an odd line break.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Settle on “Valka Dog Food” and the American “Program” everywhere, make the affiliate page's title and label match, and fix the tab title. Leave the product's web address as it is (changing it risks broken links), but make every name people see consistent.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>A consistent, trustworthy brand that doesn't send mixed signals to customers or to search engines.</p></div>
+        
+      </div>
+    </article>
+    <article class="find med" id="ux-11" data-spy data-part="#part-ux">
+      <div class="rail">
+        <span class="fid">UX-11</span>
+        <span class="chip med">Medium priority</span>
+        <span class="effort"><b>Effort</b><br>Low–Medium · markup and image descriptions</span>
+      </div>
+      <div class="fbody">
+        <h4>A few accessibility basics need attention</h4>
+        <div class="row"><span class="tag">What we found</span><p>There's a helpful “skip to content” link. But several images have no description for screen readers (the affiliate and packaging images), the same product is linked twice with identical text (confusing for screen-reader users), and form labels and button contrast need checking.</p></div>
+        <div class="row"><span class="tag">What to do</span><p>Add plain descriptions to images, remove the duplicate links, make sure keyboard users can see what's selected, label every form field, and check that button colours have enough contrast.</p></div>
+        <div class="row impact"><span class="tag">Why it helps</span><p>Makes the site usable for people with disabilities, lowers legal risk, and brings a small search benefit too.</p></div>
+        
+      </div>
+    </article></section>
+  
+</div>
+    <footer><div class="frow">
+      <div class="fprep"><span class="lbl">Prepared by</span><span class="itg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAACTCAIAAABkoHadAABU20lEQVR42u1debxN1R7/rbX3PuMdDdclSiIiSYTMcZMKKZLSIMQTyRD3co3JmCnxjCmqp6RuISrzkHgyJIpMGUK40zn3jHvvtd4fP/Y7nYtw95ar9f3c1+d9uM4+a+21ft/f/COxsbEgICAgICBwAVRsgYCAgICAIAYBAQEBAUEMAgICAgKCGAQEBAQEBDEICAgICAhiEBAQEBAQxCAgICAgIIhBQEBAQEAQg4CAgICAIAYBAQEBAUEMAgICAgKCGAQEBAQEBDEICAgICAhiEBAQEBAolJDFFlwFCDHto/j5/wkI3OS6J6WUUs65rutiNwQx3GSUQAEA9DAwHaDg9MBBUoBKwAU3CNzkrBAIBMLhMADExMQQE1UrAUEMfzMlEAIhL3DO40uBzWWGNCfgO0dUP1CbsBsEblZIkuT1euvWrdu3b9/9+/ePHTtWVVVJkrjQhwQxFGJG4ACEAGcs6GW33KPX7qje/RjEJQOwSKOBnDcBCP+zJcHJ5eI39PAmxyfdpNwzQBXBDQI3JSv4fL4mTZp8+umn8fHxAMA5HzhwYJEiRVRVFftzo0s/MdrzopTACQChoGscmNroFbXpQO4uykN50a4kAkDIhdjDn83kS6pFHFgYnEUcn/e2rZ/G7bHAmdhzgZvqBhGi67rT6Vy/fn3lypWDwaAsy8FgsHHjxj/99JPL5RLxhhscIivpkmcbmK5LVG3zTqj1BKbYue8sMA0IAQIRP/9nBgL8Tz8ELvUDVCa6BvZ4zrkZEQsBgRvRXHj55ZcrV66saZrdbuecx8TEDBw4kBAiXEmCGAovL1Cm5qmNeqv1OoM3C3QdJDvk9w5xDsA5Z/wqQAAIEEJ+2wyECj+SwM0mUyj1+/0VK1bs1asXY4xSCgCyLHPO27Rp07JlS4/HI8vCiS2IobCBUwlUHy/XQG/cj/u9QCgQ8zaKacTmpoc2kKNbQHGKxCSBmw+6rg8cODA5OZkxZmQioVqUmpparFixcDgsMpQEMRQ6ZtCZpIQeGcGcLs5VkKX/xxIu4hi6GjsEOJUUOZDn+Cpd1sJAJWExCNw894ZzWZZ9Pl9KSsozzzzDGJMkKdKSYIzVrFnzxRdf9Pl8aEkICGIoJCASD3n1qo+zOxpA0AOSYqZSzzjY3eTHT+lvW7g9RoSdBW4qaUKpruuyLKemptpsNsZY/l9gjKWmplaqVCkYDApuEMRwjUL6vBvH3J/LPZCAHtYTktUHX+e4P5ybotMTAMJ1UOxw5qC0dgLITtAFKwjcbMTg8Xi6dOnSoEEDXdfzy33MVipWrFhqaqpIWr2hJe+Nm65KKDAdtBAAByCYvIMpQZwQAI6KPOEcODuv1F+BX4cDAcUB5BI+HCoTf3agaR/18UkQzMEo8XnCMMHSZsQeryxJlVePlxwJBJhIzxC4eUQJIeFwODExccuWLbfeemt+YjCCCrquM8Zatmy5cuXKuLg4kbp6A0K+IU8YMJBA9RJbHC9Wjks2ooeBo+rOgWmgq0AoUAUIAJVBcerULtldoDguWTsgK+CMBcZJzgl6fCeEA4RK0U8FQlR/uHgFtd4roIf/zwqmgOtgj6OHN0mbZxK7C7guOEHgZoIkSaFQqGfPnhdlhSgoijJkyJDNmzfrui4SWAUxXBEYEK56tTsa6ikDWal7uOIANUA5mgYAephoQSASyA4ghEsKOOJBcfyFH4cxoBy4RDXdPvtRad+33B4PXCeEAOecUswb1bkabvoqJJUHf66ZtgJwIBJoAWXtW4rPw1zxIrogcDOBUur1eu+5556ePXvifbpM0pEkSbqu16tXr0OHDjNnzkxISBBGgyCGv7QXKNcCeunq2vMf6bHJEPIAANjcOiHkfMiBcEKAwwXZykFXQQtdLvuNnPc+EZ1LeZkk8yBIdgB2QWbjfzkEPXrlZrzmCxDwgLlhMc7AmaDs+FT5aRk4Y4jQjwRuIhBCMAFp5MiR6BqKTEa61D8BgP79+y9fvvzcuXNY5SB2UhDDJSUolyRQda1uN71IScg9C5ICQIDrwAmHSEkO/w8pEEP0X/IYAueU6+BIkL59k2b+BrYYuJAyQQgBDhwYtzm1xq9zexwEPWYWJHNGCCW+HGXtW0AopwpwdmMXPPM/ba958kPct0KDC/b5FZoLOTk5LVq0ePTRR6+EFfCfaJpWrly5tLS0nj17ikjDDUf2N1bwmUosnMduqxPstoJLEtHDQMiVKhKXlTuEM6LYpRM/2ee0JOEgZwzF33k7g0g8mBOu85L69CyuB00uLWAaccQra96yf5ZGHA7jvnHs03fNN5f838Yy+Uxg/8Dz4X1+pXLkslm9BDhn/O9jBo42ocCVXiUqcdlxJVyO5oKiKGvXrq1WrZpR6vzX14Ixzrnf73/44Ye3bdvmdrvzp7cKCIsBAAgwlSiucPOh3O4m4Txuno5JOCNApfWTSe4f4IwjoP8/VZcQooWYu4jWZAAnhOgaN7fjKZFAD4M/S08uB/ZYYJpBYtEdWa9aq+cAQLQQ1pSa8gbwzgJnQGWQZE5l8tffkXBKiWQDzs+vLIK1LtAYpYqN/U1GAwcAqoBsE6GdS+8QBSoB0wEYMA0CufTsIaprf0nmkiR5PJ5evXpVq1btCs2FSKMhNjZ26NChTzzxhHAlCYvhEmeTSrI/R6vRPu+F+aCFCefAuTncwDTJESvt/kqZ9wSxOYBIlEcILyrxYG74kWGhR4eBP9vkBhh46/AD/ecgomseKZjFcF5PJ0DUIOfMvGvFOeiEc05lkG1A5StQGwlQCWQ74QyAXugv+CdnFCcStdnY3+ZAIyDbQSHALkez/3AjgdAL7lWuQc4514xH5D/2c/lyShKlNBgMlipVauvWrUWLFsU/uZqjxrEg7oUXXvjwww8TEhI0TRNCWVgMfzpjoAVZkdsCKa+fl06miToOVCFBn7x+IqESkezn1UZywQ8T9uslKqn1XoFw4HxJnelSCdfiLhHt3TBFThJqprzF4pAL3qErfgscIlU+wqPFLQfGtL9T/uohCLK/tJX+yUYDR4OPM3DESllHaO5JkOS/5ExN0wYMGFC8ePErdyJFuqHwn6Snp69cuRKb6wnTQRBDJC8QGgyF7ntaL3Mf+HMB6PlgM4eC6XicMJ27i9Jt/6GHNxJnPGH5fM0EtKZpLK44+HPgig3ha5JNqunSiBOz1V1uynckF/kTwv/W+LMVlH9T+ZIucDrnHOQ1E8CXyZ1xwLTLmAs+n6927drPPfdcZLO8q7v3lDLGKlas+Nprrw0cOFCkrgpX0p/tWF0Fd1Kw13q1SEnQdfi/zU/zH10g5z0xVyC1ODgc5NhO59w2Us4pIjsIY2Co6lSCoJdXSMl7OYNzHbgOhJLC1e+UWCYhBP5ZkgAAAJhOXAnS3mX2d9sRUIBQAvpl9P1QKLRo0aJWrVpdVXQhChhz9vl8TZs23bVrl8vlElFoYTFEGLJ2Nwl4JI8Cevgiyh3BSC0nnAPTgWnAGQC7pCAjwBgQPayc+C9f8xbNOkqUGODsT7/OdGJzhVNSwWaHoBcfSm5c2WiRui2oQMBQw2TqPacsH0o1lSsKXDImA5Ik5eTkdO7cuVWrVlFdVK/NaMAodJs2bcRLEBbDn6Ue17m7KLiLAdMvJgPP+60J58B1YDpw/fLKPQOAsN+W9btud4OsAI/QfSgBKtG8bLV+V/8zM4nfa1oGFIkQtpz/6WpdtjyAXFbwc6AcyAUZbqooJxw7SF1vsAJvsoCZx4AC04kr0bZuui2jN9jcnOmX8g7hn9tstlWrVl1Viurl7QZK6dNPP7148WJR1iAshgjRRyjJO8e9py4jDS6Qw3k/0mWc1hxAAgBCtZiihOvReYpEAjXIit8RbNIHdA2A4a+bKm8ZSDYuO6JdXjxCske4x/hfavXkgkQkFmz+3/DChXS/kcB0kCXp5C/yhkmg2AH4ZWIGWNH2xhtvmMUKSAyEkGeeeeaLL74Q8WdBDFEGqgxEuXIJRv5ap+TkotEzDlI46K/fnZWoREJ5nJjHCufbvBKwx5Pc36U/9hJN41QCmxMAQFeBSGBzcs6IHqaU4oIY+aslcQlAAs6pHjY3CEIIEE3Vw0HCNEo4uQ7aOCGcyrps50S6FjuNEAjmci1MqCIusGksTSWSdUTZPFvKOga2OOD6pQoCMUW1fPny3bt355ybNYgN2yvdc889pUqV+uOPPxRFEfQgiME4n5crtb2KxH8eqY/mO7hUgqBHK1MjXOsFEg6Zri4TzonNIe9apKweJ53YTTgDxs7HLjgAJVy2A6WAl4pA1Jr5pdfOOZe1EDc/NEc44QBWD6Dmkf+PF+BhREgM89kaQLYRpnHZQf6qDFDTtOHDhxcrVqwgMed8dE8AIC4uzmaz6bpus9kEMQhiAACCfevIpaXeFWkmHAv6KYARgeBRUpszXSZyXtN+4C4KIS9IkpnykOnclSCvf8f2RV/COLe5+Z/ad5PzgQd+SffRJZbJGeUAoMoxlujw+Fh+vWRQ5EOvQb0VIsN8lUwHKgPwC57VS5j0kuT1elNSUtq3b2+WEykSeXl5mqaJyW6CGIBwAoRyrvKAhwCA7LiUq4T/NTdwTigDBmqY2Bwg2QzFFHVM/C8N+fUa7bV7WpGwl5tbuMAYOOLk3V84v+jPqQMUGZhuUpceQtAIskQmXl85ywvX1/3HgGmoxFxKVcf5a06nc8iQIZIkXXPtwiWuDqOU/vrrr2fPnhXmwj+eGAjhBHgol8WX1Ku14aWr85jiwPQ/6bJXJTGoxDgH7+/2jTOp5xTIjsiwM6cUmMrtbn/jVzmhF3qrcXPiuZwRxUmyj7k+6wsAIMl/WogQhgKFwXK4zN9JkpSdnf3888/XrVvXRCdSJPFs3LjR6/UmJiaK3hj/ZGIgnDOu+rQHOmtNUnlCaW5zmCClCQcb0YpWtH3wXL5kJGBaSGvUnZe8G1QfUPnCL5ij+HBKHeum0KzfNFci0cVIW4GbB4SQYDB4yy23jBkzxmhlYaK5IEnS77///tFHH7ndbpGr+k8mBpzuAaF201ndf/Gwj+s+8AciSp0jEjSvTjzrEJZY2XogycC0/9fKEcLVICtaVmvUhwOYPYpHB1sM/X2X/b8fMruT6KE/LURAoJCDUhoIBF599dVbbrnFdHMB/UhTp049cuSIMBf+scRAgBBgGiNcfXyy1qArycsGAKAycEL+LE+vPtmdAAdCbfTcHs40Auen9AAAJwQIaI1e04vcAqEcINS8igAORAKu2lYM5f4s7oi9TCQgUtsihXZ2DWMMp/VeXseUJIkU5vk82P7zL/3dkSstvM5xxtilelFgW6R777335ZdfNl2dR5rZtWvX3LlzLzWVAW+NWWaKrutX0nWDEGK6bXT9cSUH+EYgBk6IBMC5HlJrd1Yf6Aq+HE6l87mSpACBWvL/J3BqJzs+hoAPYhLOO/oJJSGfWr4eu/8FEs7jQICb9r4J07krUd6+0L5vNXPEXabpvyRJqqp6vd7CHluTZdnlcl1qFZRSznkoFAqFQoVddXK5XJdp+YmCQ1XVvLy8wt7hR1EUp9N5qZVyzgcMGFCkSBFVVRXFzAoSlL9jx47NysrK30QP5XIoFAoGg2Y9UZIkt9vN/0p7U1XV7/cX9qtqt9vtdvvVruK6EwNjhDKmh3lCGfZQOlED/HwzCG7W54MtRjq+Q9q+gNidwIyUJJ1JMntwAHPE8mAuUPMWzjmXFOLLdK6depkKA1Qnc3JykpKSHnnkkfvuu6948eKFUYPGC7N8+fJVq1ZdtApJkiSfz8cYu/vuu1u0aHHrrbeiNl3oTAfG2IEDBxYtWnT69OmLrhSb/OTm5iYmJj7yyCM1a9bEmQSFa7FYpObxeDIyMn744Yf8PiJZlj0eT6tWrdq1a6dpmiybKTTQXFiyZMkXX3xxUVYIBoOaplWsWLFx48ZVq1bFhKVr2178h6qqfvnll2vWrLmUuMTkK4/Hk5SUlJKSUrNmzeTk5MJ1eo1v6/P5/vOf/+zcufNqueF690oiTAOqMNWrPjFVbfAKD/uAEhOnjxGdUaIon/5L2vYBccaj8k5BZoFsvcbToecWcBYyWQNgOrgS7GsnOzNSNbuTXPqoBQKB9u3bDx48uFKlSqSQD0DmnHft2vXdd9+Nj4+PvMyY516pUqXU1NQ2bdq4XK7CbjF8/vnn7du3zx8RpZSiPdSxY8c+ffrceeedhX2lfr+/ZcuW69evj4mJYRET0XVdVxRlxYoVderUMZcYcPIg9lXduXNnbGxsZHRBluXc3NwKFSr06dPnmWeeiYuLM+u54XD4scceW7duXX7PFVKRzWbr0aNHt27dbrvttsJ+VU+fPp2SknLgwAGn03nlRu11txhkBwnk6OXqqLWe56E8LklmJmIyxh1x0r5V0q7Pif28o59yAnqIJ5RSHx7OCeGcnQ9Hm/JYzojNBdlH7RveYRK96Gfi1cLYWo8ePeCKPdfXcMdQJ7JaY1VV1el01q5de968eZGrwI6bLVq0eP/991F3Nn2ZcGFWMFxoomDdMlEg3nvvvSVKlMjKyop0KGHH6WLFik2fPr1Vq1bG7xfed6rrusvluvfee9euXRv5IEqpx+NJS0sznRUMA3Tu3Lnbt2+Pi4uLZAU8S40bN54/f36ZMmWMW2PK+bHZbI0aNVq1alXUliIrFC9efP78+U2aNLHutaKAtjqAgSenRIkSxYsX//nnn69KS7vexMCBc8WmNhvKnDEQCgBjACbNb+FAiEJDedLKUUQNEYcbOCeccEkCv0d7sDcvWYkEPFwyjxUu7L1z9RR65ojujiOMXTSgHQgE/v3vf3fr1g0PBKXU3KQOJJ7rHCU7d+5cpFFPKfV6vc2aNfvoo4/wksuybO4y8UbZbLaoo2/RApF4fD6fx+PBqInBCpxzWZbfe++9lJQUrNS14p1Ghu4tXanhfDhz5syfBvEREgqFypQp8+qrr1pB8ISQU6dOTZkyJcrRgbHuBg0afPzxx0lJSZqm4VaYQkt4Bw8dOhSlWOBiixQpkpGRUbNmTVVVZVnGtAJzD3Dka7WiejzqdiCxXe35ub7EQCQI5mo1n2EVH4KQH6gEumYKKxAA0Dlxu6RNc+jB9eBIAGA4tIuE/WqZqlr9HlwLMMrNbOrJGTjj5AMbnN/PUR0uxnj+GZuyLOfk5HTp0qVbt27G+TZdqcSze/z48dzcXIfDUb58eetECWp5uq6vWLHCONPoV6lYseK8efOwZ7K5qqUhKFGRPHXqFCGkXLlyBfE4X6G4/OKLLzweT3x8vGGGIwWOGDEiJSXFEB/mSkyDZg4dOhQIBOLi4m699VZLzQVK6e+//75u3bpIGY0pqkOGDClVqpQV75QQMmLEiBMnTkT22SaEaJoWExMzY8YMZAUTn4sr3b9//zfffONyuSJtFDQXhg0bVrNmTU3TzA2wR73Ww4cP5+XllSlTJjEx0WqL4Zdfftm3b99V+ZHguubaEwJM5fG3hJsO4FwFSoCpprVD44wodnrmN3nVGCLbCQDnBIAD4aCH9Eav6UVLMT1o8nBHDqAGHeun8nCASzZ6sXMfDAZLly49ePBgK1wf+OIppVu3bn3hhReaNm3apEmTBx544M0337TuNeL5/vDDD7/77rvY2FjjPmuaNnjw4FtuuQX5z3RDAQug0tPTmzRp0qRJk4YNG7Zt2/bkyZOGDmgF/x0/fnzWrFkOh8OQlRhEuf/++3v37o12gxWsAABfffVVq1atUlJSUlJS6tev/8knn1i0UuOsvvPOOydOnDAGqKHaXr9+/RdeeAF3w/Rlbt++/cMPP4yJiYn0EeFz+/btW7lyZYvYaNasWadOnYpMKJAkyePxPPzwwy+99JIVRd243nA4PHPmzBYtWqSkpDRt2rRBgwZLly4Fi1OcJ06c+Mcff9jt9qs6PNcx+Ewl4ssJNxsYbPkG0ULAdc51AGoOOTFNcifaPu8vrZwA7gTCOQdOKOGhgF7pQbXTZzph3Nw7xXTiipU2z4lZ2JPZYxjo+VvCUUpzc3P//e9/d+/e3aKaoMzMzPT09P/85z9er9fhcMiyHA6HXS7X3r17S5UqZbo2jeZ/Tk7O/ffff+zYMQzJUkrz8vLq16+/cuVKXKO5QgS37uOPPx4wYMDx48dtNpuiKHiTZ8yY8a9//ct037ex0n/9619z5syJi4uLDMaGw+GMjIzmzZtb9E6PHTv22muvLV++XNM0fKder7dKlSo7duwwXY01Hrp79+7GjRtrmkYu9EpCzT0jI6NZs2bmrhTN3HA43LZt26+//jpSvTB6em/atCk+Ph5MrfXBlf7888/169dXVTXSPYjMt2TJkkaNGpnu3sEP3Lt3b+/evdesWcMYczqdiqJ4PJ577rln165dVpi8+Mq+/vrr1q1bOxyOq1UprpcriVAI+Xnp6nq9V0APgKYBIaaNhuc6OGLpgY3StvnEFQNMJ0A5JZxrYHfqKYOY4ubBbHNTVEFSuOcU2TKLccaplL8tEqXU7/fXq1evU6dOFilcx44da9eu3datW2NjYxMSEvC+oXobDoctMk4ppaNHjz5y5EhCQgLKEV3X4+Lixo0bpyiK6bISP3DatGl9+vSRZTkxMRENCFmW0aMFFtQJ4vb+8MMPH374YWxsbKRemZOT8/zzzzdv3ryA8ywv9dBffvmlbdu2P//8c3x8PMpoQojD4dA0Df0b5pI9nhnG2JgxY3JzcxMSEsLhMHrzs7Oz27Vr99BDD1mxUkmSli1btmLFiqhhbZhOOnz4cDxdpse6Oefp6em5ubnx8fGGHwlf6yuvvGIdK2zbtu2pp546ceIEHmBcstPpxGeZrsAZibnTpk3DS3rVavz1YAUOHDjhEH6wNytWGhjjAJygrVCg7Tg/DpNIoIfktZOJNxOI/P+JaUGfVrODdns9Hs4zkRUIJ4QDONzK5nnK0V3c4QJ+EXOBMaYoSlpaGhpxpl9mVVVff/31rVu3opsSiznRDK9Vq5ZF5oIkST///PPcuXOdTicGtSRJysvLa9u2be3atU13IuETP/7449dff93tdtvtdk3T8FKpqup2u2vXrm06MSANBIPBwYMHB4NBQ69ECixatGi/fv3wFZgus86ePdulS5dffvklMTGRXQAhJBAI1K5dG93EVrzTpUuXLlq0KD4+XlVVdE6Gw+GkpKRRo0aZTrqoW5w9e/aNN96QZTlSk8X81KZNm7Zs2dIiNlqyZMmKFSsibRQ0AUuVKtW3b18rAuwA8Mcff3Ts2PHEiRNFihTBA4xXNRAItGjRAs+VRf7elStXRi72BiMG2SEFfXqlpqF7W7OQDzgFKl+Q6gU9doTp4IxVdi9VflkJ9nhgDAgFzokWYIml1fqvMko4cBPnYRLOweYkZw46vptDicSJlL/UGT3RzZo1e+yxxyw64osXL/70008jFR9UMCVJ6t27N047Mfc+M8Y0TRs5cqTH48GoLxr+pUuXTktLs+JSoZd/yJAhGJ6JDIrm5eU9/vjj9913n0XWWEZGxsqVK6OCol6vt1u3bjjP0vQ4ChpGmzdvNpoFGXpf8eLF+/XrZ4X9h4tCay9ye/1+f9euXcuXL4+uQtN9dHPmzPnpp58ii+cxf8Htdk+YMMFut5vL93hIAoHA0KFD8QtELXbgwIF33HGHFTlClNLhw4cj2YfDYbxH+FqTk5M7dOhg0QHOysoaN27cNX+y9cRAMMgsBZv0AcWNqpeZ0orKEMhxrJ4EugrAgBAAzqnMua7V78FLVISw38xlcmAEODDH8hE05wS3x+RfDuogJUuWHD58uBVeDkLIiRMn3njjjai29YSQ3NzcZs2aoVPYXDMcvTfLly//9NNPY2NjsZjAaKxWrlw505+ISxs/fvzBgweNnApM50dZOXToUNOvMS7q3LlzUduLuYx33XXXa6+9ZtFN/vHHH2fNmhWVKoMGWYcOHapWrWqFjKaUzps3b+vWrS6Xy/DL+Xy+O++8EzVo060xLIz/8ssvje1Fz5WmaaqqTpky5Z577jFdQOODpk+fjmwUGdLw+Xx16tSxzt+7adOmDz74wKjdQ9MQNZvevXtXqlTJ9NeKWzpmzJj9+/dHLvbGIgZOJOLPCdXqoFdoDKofuG7WlAICQDkDh9uxbho9uo3ZnOdb1xFKwj4tubJapzPXwmYPMtDBESMd2mjb/Tmzu8jFRs6hDvLCCy9Uq1bNinFUlNJZs2bt27cvUuHCUGFCQsLYsWNNj8SigMjOzh4yZAi6GvBwe73eWrVqde/e3QrPrCRJ33333cyZM6Pc0HiZO3XqVKFCBStcK4SQmTNn7tu3LzJkh41ABg4cmJSUZPpDUYscOXIkzjqODHQHAoGKFSumpaWB2SF93OFDhw5NmTIligI1TXv99dfRnWVFlr3H4zly5IjD4TDOUnZ2NmNs2rRpnTt3tsjL/9tvv7311lsOhyP/Xw0YMABzsUz394ZCoaFDhwYCAUmSjHCOJEmBQKBWrVr/+te/LIpUbd269d133426ODcWMRA1qCbeEmo2AAgFpoNReGwCMTBuc0qZR5zfzeI2BzEK5Tjjkk19aDCPLcZZGMzV2YkEwVzHt2O4roKkUMbzc3UwGKxatWqvXr0s0kH27Nkzd+7cKF0AxWXXrl2rVKliRQSYUjp79uzdu3ejuWD8VVpaGjoxzb1UKJ5Gjx5tyA5jmcFgsHLlytY5r3bv3j1p0qTIZgmo36WkpDz11FMWUeCyZcu++uqrqMYb6F3p1atXiRIlzN1hQ4kePXr0b7/9ZjxXkqTc3NwHH3ywU6dOVmiy+NwiRYrUrVvX4/Hk5OTk5uYCQOvWrb/++uuuXbuavky40Al41KhRZ86ciczaRH/vI4888sQTT1iRYCZJ0qxZszZs2BAbG6uqKoYW0IsVDof79OmDxTGmsxHnfOzYsTk5OVEhnKuClVlJBAgQrgXCjXvy5Erg8wAw855IOEicyso3o1jWCeaOJ9gvj8o8kB2+u4Ve7QkI+4EYA+7NECJcB1eCY/MC+cB65owj7CK18thxrG/fvqVKlbIijRIAxowZc/r0aWxShKcKJcgdd9zRt29fsCBbVJblI0eOTJw4Ee+V4Ztu1apVixYtTI854xMXLVq0cuXKqG42yLt9+/bF5ZueQ0kpHTduXHZ2ttHQDW8ypTQ9PR2zg8xtFgQAgUDgzTffxKQjQ1IYXo7nn3/eOoNs8eLFkR2KdF2Pj49PT0/HjC/TZTRupt1unzlzZuPGjY8dO3brrbfWqFGjQYMGxrcy94n4vtatW7dgwYKotGNVVYsUKTJ06FDTbyi+xN9//33KlClRrXnxtbZp06Z169amrxcvzsKFC5cvXx4XF6eq1z4rzNJ0VQpqUL/lXr3OSxAKAjAA83aB69wZTw9ukHZ9pjndlPHzM6FZmLnitcZ9gFIIq0BNfCIH2Q65J5UVw7isAOdwsXabHo+nadOmbdu2xctsopcW5SAmkESp7ehzaNeuXYkSJcwVIqg2MsZSU1PPnj1rJMUCgNPpHDhwoKIo15YPd3mZdebMGQydRVbzo8P9wQcfbN++vRUOd0mSvv322y+//DJSgqDH7KWXXmrQoIFFeQRTpkzZtm0bUpGxKM65pmlDhw7Fd22ujMZPGzFihM/nQ4cDBm9yc3NfeeWVBx980Ioir8hHJycn9+7dOz8rm+z21XVZljMzM4cMGYKnKNJc8Hg8Xbt2rV69uhW2EaV0ypQpRlZ31Et/+eWXHQ6Huc/FdugnTpwYOnRowU+LhcTAgXGuac2Hg7s4BD1AwMx2FIRAyOP4epTkz9VdcdheGyTK8jxq41f18g9CMMdMVsAMKqpI6ydD1m/gjL9oS1i858OHD4+JiTFdj6aUapo2fvx4vMP5jcQGDRpomoZRYrP8OTjzvXfv3hkZGUZbCHQ49O/fv1atWtgTwlxZKcvy5MmTd+/eHTXMC9M3Bw4c6Ha7zWUjXGwgEBgzZgy2oDBcOqFQCAPdRqTUXM/VsWPHZsyYERn7xQit1+t9/PHHmzVrZnoEGIX++++/v2rVqshO16qqlilTBiu6LXUvR3aRw2flbxVTwIRg4/R6PJ7nnntu06ZNkSvFpIk77rgjPT0dCcnEHcbt/emnn2bPno1yIJIUNU1LTk7GdC8wqZQdN0pRlMzMzK5du/72229RxeTXpNRb9O6pxINe7Z4ntEoPQzhAAIAT8wamMXDEyf/9UP51DbM7CeecABDK1YCWVFZr0BP0MBBT9R3OqM0lHfvBtnkOsbsAgOdLUZVlOS8v77nnnqtfv76hcJloLhBCZs+evXXr1vy9go0OaLIs22w2agYkScIy0bZt206fPj0yLygUCt155519+vSxrlTigw8+iHK4o6zs0KHDQw89ZEXOFQZR1q1bF5XkHggEevfuXaZMGStUWsweOX78eFRJM1ZpjBo1ylyjEyJyGd96663ItkiyLPv9/n79+mFI3wpzAQu70Poxbgf2v4pykSPrF/z0btmypUWLFl9//XViYmKUoAyHw6mpqUWLFjXdy4/Sf9CgQR6PJ/8pxXiVqqq4cLOuKhq7KSkpWLhQ8NmollgMBAjoYeZOVJumMUkCNQjETBkNsgO8J5VN0xkwkGxYRkAAeDCkPdKNlbiT+HLPd1E102AAedNUmpcLrgS4GM+Hw+GiRYsOGDAAzB7VYtQETZo06aIBJeyZPGrUqJIlS1apUqXghMQ5P378+Oeff75gwYI//vgjcugCyspevXolJydb4XAghIwaNerkyZORD8WSq+TkZPQJWOERPnXq1L///e/IrBX0XN19991du3a1Iv2JUvrf//534cKFyPTG52PVcXp6euXKla0IUxFCJk+e/MsvvxhKNDq+77vvvhdffNGidkxGD0QAOHfunNPpdLvdUTqvcdRlWVZVNTMz89redTgc/vXXXz/55JPPP/8cGyDmb+jdqFGjzp07W+SQXLFixbfffhvVSNygDb/fP2LEiLS0tGLFihXkUOHm6Lq+d+/ehQsXZmRkoGPQFGPafGJA5Z0F/Hq9l1nZGjTgYVS6MLCTmPMAya5smEl+/xkcMZgtyimFgJdVbKjXfwXCPi5RM6mIAThjye4MZefnzBEPF7PR0BM9ZMiQO++803Rxibdl1KhRhw4dKlKkSP52F5xzRVGOHj3aqlWrcuXKFfxYcM6PHj3q9/sdDofhgzaS0OvUqdOxY0eUZabb4Fu2bFmyZEl+q8jv97/55pvly5e3Qp/FmPOvv/6amJiI1b+GK2PYsGGob5orQfARo0aN8ng8kSEN9H7cdddd6NKxouvUvn37pk+fHjmNBwA0Tevfv39CQoIVKar4XL/fP3/+/GXLlp0+fZoQ0qZNm9TUVDw/+F88ZqFQaMyYMatXr87Jybm2AHgoFDp69Kiu6zExMVF1v+iDtSjAju/L5/ONGDEiUpGK+jW3242JFSVKlCigloPWyZEjR1RVjYmJiYmJwdN7Q8YYKOXBPFasrN64D1GDF6qOTdp9xogzVjq2Q940ncg242MJ4yDL4Sb9uCuOnB8ibdrrBskGeZm2NZNB50S+SJ0zagHVq1fHxGQrPMLbtm2bP39+XFxcFCsYfgbszAUAhw8fNuW5drsdgwrGI7B2H8fzYh2WFRVtn3/+uc/nQwGN6jNjLCcnp0+fPr169bKoyGvv3r0LFixwOp2qqiIlYHuG1q1bt2nTxoo6Z0LIgQMHNm/eHKk4ozJbtmzZ+fPnFytWzHQZje9xyJAhXq/X0GeNrE1MxgULWoxIkrR69eqBAwdu377dmKixffv2GjVqRHXoo5QuX758xIgRBWmoTil1uVyYNBHlQZIkKTs7+6WXXkKHpBWpBHv27Dlw4EBkR978GxITExMMBg8ePGjKc51OJ9ZhmKhJWEAMDBjhev2erMhtzJ9jbl4QoRIwTje8TTxZxBV3fo4mkSCYq9Z4WqvUFPy53NyYM+Pc5bCve1s5uIm5Ewlnl6L4QYMGmZ5DaYjjsWPHejyeS7XCxSfirY4q4bnaZ+F1QuEY1aIOU1TbtWtnRa8xuJBlm5OTY7QTx4nKiqIMHDhw5MiRxiwzc6mIMZaWlpabmxsXF2d0LMC2SIMGDQILuiIbY5b9fr+x4eFwOBQKVatW7b333sNUGStKn77++uulS5caQVFj+MEbb7whSZLpvIurmDt37iuvvAIAaJGggZuZmZmdnZ1/e5OSklwul81mKwhL5acEuBAeS05O7tWrV5ReZSLvBgIBo+XUpdREJMu/1Ksu/92MJktWeP/MJgYqQcCjV2yk1e3GQn6gFIhp49IIMGKPoz9myDs/JU73hVEOBJgKMUnhlDSQHaB6TY1ncC7bSNZR29Z5XLZDvsXgEfd4PA899BCqllbcq2XLli1ZsuSimQaSJKmq6vV60TNbQLmp67qqqi6XCws1o06hqqolS5YcNmyYUcBpurgEgKeeeuqzzz7z+/0AYLPZWrVq9dprrzVu3BgsGHeFq8jIyDAaq+Hnoz+nS5cu999/vxVxFAwpV6tWrVGjRt988w12JCxfvnzXrl07dOhQtGhR0wW0MV151KhRUWn1Ho+nR48e1atXtygZd9GiRa+++io2S0crEC3s5OTke++9FyLKbtC3c//99zdv3jwjI8PwYZq47X6/f/jw4ffee691r/X+++9/4IEH1qxZgz0fr/k9Grlbl6IExlhMTIxFU6rMncdAgBCuhYIvLdLufgyCHsCtN4cYGEg2SWfKv5tIh7cRdyLRNQAOVAJ/jt58ZPCRwSycY3YykgaOBOcn3W2b32XOeGA6AeBcjxKmNpttzZo1pmt5qG54PJ5GjRr98ssvUU3V8UB4vd7ixYs3bNjwnnvuKVWqlNvtvubcO+xMsH///g8//NDr9Rp5MvhpGBFNTU0dO3askYlrRetNQsjBgwd37NgBABUqVKhevbqxFVaEfwOBQMOGDX/88Uf0z+K6gsHgbbfdtnbt2uTkZEuHLQeDwQ0bNmRmZpYsWbJGjRp4Ga1YLPr9pk6d+tprrxkpOlgXmZSU9N///rd48eLmEoPRA7FevXrnzp2z2+2GWoNnqUuXLnPmzIkie7xB27dvf+ihh0KhUFR1WAGldiAQuP322zds2IADyS3KvMI7u2bNmkAgcM0vES05r9d70eUjw+3cuXPJkiWoQ5hu1JpjMaDyziWJBHL0Op31Ko+APxtkmwmUgBvLARiX7E7bhqnS0R/AGUu4RoBzQkD1sZIVtQbdgIVNy77FhzIOSgw9toNu/4TLNsK1/BSH/tkXX3zRCoULz8f777//448/Gj73SEOBc96rV69u3bpVrlzZxIeWKlVq0KBBWIBjVOHm5eXdc889/fv3Nz3vO2q9jLHy5cvjdNJIYWHugwyVvG/fvjt27IgMsKM69tprr+E8S0snaTscjmbNmkV+K3IBJgpoLA354YcfRo8ejdaJsduYjJuUlGRFxgQAjB49+sSJE5FFXkYPxNTU1Is6RTVNq1GjRufOnSdMmBBVyFLAoxUOh5944omkpCQsvrGoXINzHhcX17p1a7AevXv3njZt2rU11r5uriQCeojFlVDr9+ScgaSYu9mg2Om53+T1bwOVASjhnAMD4MA07cE+LA5r6Mxti0SoFpZXjSFhL9jjgOtR/lDs21OhQoVBgwaZ3qAf1caDBw++/fbb+YfThsNhWZZnzJjRoUMHFCimeEtRfWvYsGFsbGw4HI6Sia+//jp6OSyqiYWIDDyjmgxx+b29qp03YsuMsb59+86ePRuzNo3AHc6zxMRNq1eK7gIjphJZ9nzNC4x6oTjR6Pvvv+/QoUN2drbT6TRqyjweT506dXr06GFFUy9JkjZu3IgZE1ENoDweT58+fbDIK/8Oo2u+f//+y5YtO3z48NUOK77MV7Lb7ffddx9eJeuGpEa+MutsTbyqTZs2nTlz5g0dY+CUQsivNU3Vy1SDkKkuHbwVkl1aO4GcOczjEoAD5wwo5WEvu6O+ft+zLOzj9CL5Qtf6RACmgyuB7sqQdn9G7AnA9YvqIMFgsHv37qVLl7Zi0DGldPLkyUeOHIkyF5AzZs+e3b59e5xQiLfalFOI40gjWcEYh/vss89aJCtROGL56zWs4hr+ye7du9PT07/66itMFcUtxcum6zrOBTJdC4s0VoxEryuRyNf8ZlF3effdd0eOHBnJCrjnDodjyJAhVszdQ7Ng7NixaANFJeNWrlx5wIABlwrMYoV/UlJSampqly5dTPxKmqYdPXrUivZl158YcDMPHDigquplMqD+TmIgHM2FsF6iklqnM1ODQCXTml1zAM6JLU46ulX6YQF3uYCT83MXdJU54rSHhjDFxbUAEGJalJtzkBSae1JePYZcKKCLUtzQiVS/fv2XX37ZEGrmKlzr169fsGBBVFU9tqMYOHBg+/bt0XFs1nONnJ+FCxf6fD5jcieOohswYACa+aa7Vgwvs6ZpWVlZZ8+exVwd42oxxmJjYy9z+gOBwBX6czVNO3jw4LfffrtixYrMzMzINCR8iTk5OS+99BLmUFox7AGfAgBerzc7O/vs2bO4QFmW3W53ZM/tSPh8vlAodIUvGu0hADh27NjOnTtXrVq1adMmt9uNMSojYpSVlfX000/j5GorMiY+/fTTVatWRZ1ezrnNZhs0aBBmUlzqudiI5dlnn124cOHq1atNcZXg1NuJEyfqut6kSROLPISEkJiYmPj4+BIlSljKOphhtXz5covox4TgM+EAlPKwP/T8R2qNp3jAA5J5yjsA4ZwqTtvcx+W9K8BVBBgDrgOReCBHq/Wc+twHLJwHkgQ642DOQynTwRWvrJ4oZ/QHdwLVNUJoFDGgTvT5558bV8tEAY3Ji61atVq1alVk3SYG0KpUqfLdd99hWqqJ59sYTtugQQObzWYILByHO336dLSKrIgAZ2VlzZ8/f+nSpXv27FFVNUqXROPpMitFg+NKHqdpWjgcxoYTOOQO75jRycDpdG7ZsgXL6EzPC8JFrVmz5qOPPtq4ceO5c+fyO80KuMBIC0NVVeRLtIoMfxEGUWJjY7/66ivTMybwe2ZnZ6ekpOzZswfbMxjOq5ycnJYtW2ZkZPzlkvFbrVq16tFHHy1IBnbUtoTD4XA4HBMTY53IRp2me/fuo0ePBrNbHUfemunTp/fu3Tt/KegN40qilIS9avn66t0PQ9BDKOVmsQIhRNfAmUC2fyzt/RrsMYTpWM5ANL9U9PZgw966FgQCwJhpWbGcgc0pnT4gbZpGFBkihBT+H3z3Ho/n2WefNVRL082Fzz//PKpvj3FhUlNTseeaFcr7mDFjwuEwhijxIpUuXRrnSpqeKoOXf+3atb169dqzZ48syygC8gcVdF2/TBDyyr+VJElutxs5L7JpHVxIcu/bt68VrGCM4x48ePCMGTNCoRBWYEXJU7NcSSgpFEXBGZlR9SjoLRwwYIBF1RLYL3bnzp1FihSJpDQcJIWmpxFmv4wTTNf1pk2bdu7cedasWfl7lF6b1Lbb7ZhVUXDyu4zyoWna9OnT27Rpc//991ukYWRnZ0+cODF/WvkNQwwEgGnc5tSaDeGKg4SD6NAx58tyAMkGviz72omEKkAV4DrnHKgEoXCwdkftthoQ9ACVCGPnu24UXHJxTiWbtPFteuYod8dRdJRFsZWux8fHp6amXqaG5ZrfOrbowRk1kacQnVePPvrok08+aToboYD44osvli9fjmyEHgmv1ztixIhy5cqZXueMEmTlypXt2rXLy8srUqQIpmZH7jPeKFOOvtHl4qLqldFu04p5lvhE7ML/zTffxMXFoVsscmgamkQFT2GI9L8ZJYr5V3rXXXehC9QK+2/fvn3vvfcejheMjC7k5OT07t0bW0z+paw07Il+/fp98cUXXq+3IEIw8iwVMNKOHxV1VqN2mFIamZ5rhVEycuTIo0ePFmRGm9XEIHPNo9XvpldoAmEfDsYxi8IIYzwmRtk4hRzbTpyJhDFOOBCJhzysbM1wnc6gBoBS4OaZC0wHZzz9+Vtp6/vgjqOckXwpsJi7OWzYsKpVq1okLkePHr13794oLUnTNIfDkZaWhj4QK0aljxs3TlVVNBdQw8XEQYsmaB44cKBz587Y5tpwOBhyJBQKhUIhTCYpOCuEQiFJkiKHoUb+Lcafhw4dijn+prtWAGDQoEHffPNN0aJFjZUa8WfGmM/nwxzKghwnwyGGxcwXfWW4FWlpacnJyVaUrxNCRo4ceeLECWR6Y/nhcLhs2bKvvvpqJB3+lSeCYt1fz549Bw8eHNk3+6q+DyaJhEIhAEAfqfH5V6t24MsKhUJOp9MYWpX/18LhcJkyZe6++24wOwCAr2zXrl04w9G63Cq5gKcAVD9LuDXUtD8P+wE4N7HsmDNuc5HTP9vWTCaKg5zP7gNOGaNUbTqAJ9wCYQ8QCRg7/9iCvwNCCWfyxilUDYNdIUAJ/9MUCSwtqVSpUvfu3Y1AormscOTIkXnz5kXmm6NbIDs7u1evXvXq1TM9AwqfO3Xq1C1btkTmbjLGRowYgbnkVvT4TEtLO3HiBH5+pLzAiTElS5Zs3br1Y489htOBCnjB/H7/zJkzlyxZkv86oWPwoYcesm5y51dffTV9+nRknSj+y8vLUxQFK+fvuOOOqP7b10BCjLHNmzcjx0eVPqHRmZKSYtGkI0rpmjVrMjIycLhQ1BDNnj17litX7qqMXfz+PXv2XLx4cf4azyv55xhoqVSpUps2berXrx8ZXbiGE4WbefTo0bFjxx45cgSD5FGfg+TRt29fDLBbUYIzevRon88XNa3rhiIGSjSVNe7HipYFH7ZFMtHjRQB0+5pJNPcciSkCOmMAnMoQyGb3tNKqPMZDeUAlwplpZMQ0cCfSrfOk/WuJ3c05I/kmC6HbvX///sWLF7firXPOhwwZkr/TdTAYvOOOO/r162eR+X/s2LGZM2dGJrnn5eW1bNnyoYceQtFm4nPxiZ999tnSpUujWiIbtf7du3dPTU299dZbTVzpXXfdtWPHjtOnTyuKEslDmqbZ7fbBgwdjfx7TTTFN0958802UhlETJjwez9133z127NjmzZubuNIGDRpkZmZOmjQparYEEvzw4cNtNpsVk47C4XB6erqu64YfH5Unv99fu3ZtHOl8tdoDum2HDx/erl27q/q3mKobFxc3dOjQLl26YLWzKahXr17p0qWbNm0aExOD3BDlTmjYsCHmdptLvfj6li1b9uWXX0Y1x72RiIFKEPTwW+8L3f80BH1AZSDm8QJn4Iq37VkB2xZyVwzRdYZRYB6WZWewcR8uUaKGOb/gdjQjtACSXcr9Q1k1gesMZAAODDDCQCIVn+bNmz/zzDMWtUVat27dokWLot46PrdXr1633nqrFTFnQsi4ceOOHj1qzGjTNC0+Pv6NN96wQlYSQnJycoYOHRrlVUcpwDmfOnUqJrBfbTbOZTw5hJAiRYpUqFDh6NGjUe0ZcnJyXnzxxfr165te54UfOHPmzK1bt0bN4MXurU2bNv3ggw9wIKtZUUQUH5UqVTL2M9Iw6tatW926dS3qDD9v3rxt27ah49twl+EbHzJkSGxsrDHv78r1DJS8LVu2fPzxxxcvXhypMF2eFQKBQJkyZT788MM6derAhQrwgpgLkWpNqVKlIsccRe6DLMv9+/c3/LEmbjKqa9isDP1sNyAxEMJ0Ijt9zQezmEQI5AGhYGJ4nMg06KMbp8vhAHXGcc44AU5AzvOFG/fQbn8Awn6gsjmUcP6V6sQZJ3/zpvT7LySmCOjqRWW3zWYbMWIEuhetGC05ePBgPAGRM2r8fn+NGjU6duxokbmwY8cOnJhmJNp7vd6uXbtWrVrVItfKtGnTfv755yivMcYqp02b1qlTJ7zDBX+0UWBMCMnMzNy3b1+kO4IQ4vP5brnlljfffDNyuLRZKyWEHDp0aOTIkZGVZQbT16lT55NPPsHqxYJ4kPIvWZKk/fv3G2UocKEtUnJycmpqqhUrBYAzZ85MmjQpsl02fpPc3Ny2bds+8sgjkWx0tU+nlA4bNmz16tVYevmXSVxoZ3z22WfVqlULh8OKolw+4/mqtChCyPHjx/1+f/5GNR6Pp2PHjlGLNVFxnDVr1o4dO0zsFHLJDb9mMUb9XvWeFto9j0MQY84mCg8NHG5524fy3q+oI5brjBPgQCQ1xIrfHmj8GnAGRDIzS4trYHPT4z9J/32POOz8YnXOeJnbt29fq1YtK1LQKKUffPDBd999FxVdwDswZswYzEY3nY10Xe/Xr5/f70cHC/JQhQoV0tLSrJg2TCnds2fPlClTonz9OOnoySef7NSpkzHZ0dyVrlmz5tixYyi5Ih2DPXr0KFWqlBXmAk6jO3PmTGR1Hj7U5XK98847prMClp5kZ2evWLEicsirJEnBYLBv37633367FREjSun48eNxDgE6A41IeExMzKBBgwoyoxTDXVWqVOnfvz8WP/7l7+fl5aWnp1erVs2i8Nj8+fOj5q7jay1RogTmdpsLFDiHDx+eOnVqwdNtLSMGSoFpLPGWUOPeoIfB3ERazkC2y5m/yesnE0kBOO/nJ5QSTQ02eIUXLQeqZmZbJEKAKgS4vG4S9Zwmsovkm7mAClfp0qUHDx5sumsPxf2JEyfeeuutqFoeTA167LHH0NdvheRatmzZhg0bjJ7eeNz79euXlJRkOjGgtjVhwoTMzMwoAa2qaunSpYcNG4bLNF1z//333994443I6AL6vuvWrduzZ0+Lxitt3Ljx008/jRrxiNTbrVu3++67T9d1E1nBUCOmTZv2008/YbGL8cTq1au/8sorVmRMUEq3b98+Z86cqLIbdH306NGjWrVqBdSgkVdee+21hg0bejyey3wULrZu3bpGNp3pE7O3bt2akZER1cQJj1P37t0rV65s0WSnyZMnHzt2zIoGGGYRgwRhf6jOC3q5OhDwAZhdkG1zSVvm0jP7webmmHFEJBL262Wqaw90AS1MCDX3EhPFSQ9vknYtAnsMudimYwf5Ll263H777RYNhZ87d+7BgwejHB2aphUvXnzYsGFg9rgY/LTMzMzhw4crihLZRfWBBx5At5UVWSvr1q1buHBh/sZqgUCge/fuFSpUMDcT1/j8d95559ChQ5HBG/RcYe2oFRQYCASGDx+O7Q4j/zwUCpUrV+7VV1+1IgkYnUizZ8+OWikADBo0CBtAmb69mqaNGzfO5/NFtizFd1quXLn+/fub8kScUZienm40a7mMDB0zZkxMTIy5Z9iwgfr3759/sX6//6677sKOhOZuL3Lq5s2b582bZ2kmUgGJgYIWChctGa71PAn4gBAzlXfOwO6iJ3bYv3+POhKB6UCAcOBc1ykNNhsErjjQw5wwbsLC8YeApMj+gGPZCBoKEWrn+erzcNBxrVq1evfubUXMmVK6ZcuWqVOnGioeXIhi+f3+Z5991lC4SARMcV699957u3btMobR4+rS09MxiGK6VRQIBLATbeQe4p9Xq1atR48e+AVMvFooK3ft2mVki+Kfy7Ls8Xieeuqptm3bWjGghlK6cOHCNWvWRPaEMMRlv379ypQpY4XzCgAmTZp08uRJwyBDtb1p06ZPPvkkrtR0Dfqbb75ZvHhxVA9gzrmmaYMHD8aCBrQCC3J60aGUkpJSp04dn8930a0z/L0NGzY0eNcsowGJ4cMPP9y0aVNUegiavG+++WaRIkWsYCNVVUeNGhUIBKwrdS4wMRACQb9evwcvXpGrQTOjC5wBoUCpc9kQ6vkDAAhnhAOnMgS9rOJDrNqTPOgBc7V1xsDuknYtogc3EmcCMD3/5DJ0mA4YMAB7rpmezggAU6dOzc7OjvSuYLLdXXfdZYWv36hQffvtt402okafj4cfftii2RLz5s37/vvvoxqXohaWlpaGqasmRheMyPOoUaOCwaDhFEZ3cGJiYlpamummGMqjU6dOTZ48Ge0/4/OxkjwlJaVjx44WRfU3bNjwySefGBlQuLeJiYmYAwam1lsZbZFGjBiB0d1IIY4tJp977jmzqvSN5iUPPPDARd8avtaiRYsOGDAA/9ZEnyS+r9OnT48bNy7K+4cJZo8++mjr1q0taqayaNGir7/+2ro65wITA6EQ9rEqj7K6r4AaBNlmmh+JM+Ac3LH2NVPlPct1hxv0MBDCCQU9xGOLaSnpoOtmu604yHY4d1haPwlsDrjEsKTc3NzmzZsbCpfprsPVq1cvXbo00hONdyAYDA4dOjQpKcl0nwN6Ud56660TJ05gwgzykJG1Yu4hw8/PycmZM2dOJPkBgKIomLXy9NNPW9R1KiMjY/HixW632/A/oAn40ksvVatWzaJ3unDhwj179kRSIPamlSQpPT0dC7DNldGc81AoNGLEiNzc3EgNOi8v79lnn61Tp45FFW3vv//+tm3bolIJdF2PiYkZPHgwylBzT2+JEiUuZS74/f6ePXtWrlzZCn8vACxYsGDfvn2Ri8US/YSEhLfeesv0SWp4SLxe74QJEywdGFVwYiBEU/V723NXAmhBYDpwHVjBfxiRbeBOsK2c4FwykDtiObvgUaGUq379vmf122tz1W9u+hPhDBS79MN8OLUXbG7gLL+5gH0o09PTrdh9fNyCBQuMXAtCCIrOvLy8wYMHt2vXziLVcuPGjYsWLYrMtwsEAi+//HKlSpWseCIAbNiw4dChQ0bojFKK5dz16tWbPHmy0f7TxCa12Ld1/PjxuKXGc4PBYLly5fr27WuFuxZp5ptvvsEe2ni3JUkKBAK6rs+aNatx48YWTVf+z3/+s2HDBiPTH+MZlSpVwrpIK/LoDhw48M4770SFYWVZ9vl87dq1a9q0qUXdyy+qwPl8vurVq1vR7QouZE5nZGQYrdFxynogEAgGg2+99ValSpUsqg6ZNGnS7t27ra5oi4J81d9Utkm7PiZVH+ZxSaCziPKva9HXgRAgAGqQnDsorR8vb/sPpwojDGeFAqGg+VnyXWqDnqCrhBBu4pwHzrnsoIc30u9mgN11KXMhJyenb9++tWvXtm5y2alTpzjnqFupqpqVlRUXFzdhwgSjztlENcTomjBy5MhAIIASEy9VtWrVevXqBRY0CsaHhkIhv98fGxuLK/L7/aqqtmzZcubMmSVLlkQJYm4XcUmSZs+evXXr1oSEhMiQfigUGjZsWKlSpazIZUTk5eUZJIELL168+MSJE59//nmLcp2zs7PHjRsXeUQxItqjR4/bbrvNoi6q48ePP3LkSGQ9Cm5vyZIl+/fvb5HMwvuSfxNwwhJmRll0VbOyslChYYwhJSQnJ48ZMwZ9g1awwtGjR2fMmGF6zM90YmBgc9D939jfa8dqdeFxOIyiAMxACPf8Lu9dYTuwAXx/cGcC01VgDAh2NSWgqax+T16iAgS8QM0axUOQkQiV7BtnStlnwZUITI1aiaFaWtGIwrhFAPDiiy+uW7fu7NmzAJCUlNSmTZvevXvjEGkjembuaZs3b96aNWuMYCxq06mpqcWKFbPiUmHE7IEHHqhRo8a2bdsAwG63V69evVOnTi+//DIGFa2QlQcPHpw9ezbqs0Yk1uv1NmrU6Omnn7aihZxh/rdr127Lli3nzp0DgDJlyrzwwgv9+vUrX768FZOOdF2XZfnNN9/cv3+/UfqECWZ169a1gopQCG7atOnjjz82Ep2Nd+3xeNLS0ipWrGiuuWCU3Xz33XdR9xEX++CDD7Zv396iIYP4xJdeemngwIGhUIhSWq5cudatW/fp0wdng5vOCriQN9544+zZs9czunBeNF3LoB5CedgLjIE9BtupXrtg1DUa8gOlXHGCbAemc6YDJqMSiYdz9fIN1Y6f6TYXAAfOTLIYCHAAxaXsWWb/6Hms0byoOPN4PG+//XbPnj0tHXQMADt37vztt98cDkfZsmXvuusu+PMASHM199zc3Lp16x45cgRDoxhzrl279tq1azFv1QoKxHt1+vTpHTt2hMPh5OTkqlWrYp6o6YULqDzKstyxY8f58+cbstIYX7Ns2bImTZoYvQit2GTO+Q8//HD8+HG3233nnXeWK1cOH33N40svwwqSJG3ZsuWxxx5TVdWwL9EKXL58uekVMIbMatKkyfr16yMTKFGXKl269IYNG9AKNHGH0bzbtGnTI488EvmBuGRN05YuXYrOK+uIgTG2devWkydPxsXFVapUqUyZMhAxgtBE4GLXr1//8MMPX7T3xg1mMVywG4gtDggA0wtW3caBytyVAJwD5+e7UBivnDMuyeGmA5m7KIS8IEmcE5PaazMCEgnmyatGkbAfbDEAF2lbHwwGy5Yt++STT1pkLkSeuerVq1evXt04E1iqavqD8D6PGzful19+wSRCwyLp2rUrdhCybuQh5zw5OfnRRx+NPP2SJJmbgccY0zTNZrO9//77n332WWTJFabK1K1bt169eta9U2NLa9WqVatWLfxDbORgha0gSdK5c+def/31vLy8yIo2TLDGlZp7hFBnGjly5KZNm6I0WcwL6tChA7rpzHUMyrKMGRN+vz/yuajZpKSkNGjQwCJzwXitlFLMiTL23/TXaqg1J0+e7N69O1xsbtWNSgwAwHXgYE6OENOj3TwAQCQS9Oi1n9fLNyBhH5fo+b8yZX84I7YYZcN06cROYovBL5CvjyqoqlqsWDHjiFvq44uU0RZ5vVGv+fXXX999912jLZJhG919992oVlu9zMh83MgmegU/+oazyGazLVy4sGfPnnChBZtxt3Vdr1Chgs1mCwaD2B8QrBmZi9fbmA4UOSWm4O5Bo6UVGrWdOnXavHlzpKMfW7pWqVLF5XKhmVLw14rfHBcyYcKEkSNH5m+CjcU3NWrU0DQtcmzcNS/WsH4opeFwuE+fPpi1yf48V5ExVqFCBUVRQqGQzWazVIeLPE6mzFbKv1hZlk+dOvXiiy/++uuvpsy7vo7EYKj8lrAzgB7m7kS9cT8g+BRTqyVkB8k+QddNJEA455c6s9hzxu/3u1wuq1+DFX72i2o9w4cPP3v2bGR0Af+7d+/emjVrXodlWv2I06dPT58+fdKkSXjBorpOSZJ0+vRpQojT6bT6m1jqe0R89913AwYMMKZoRAnoI0eOmN5y4+DBg+PHj587d25sbKwxvjBSMuq6vm/fvlatWpmr3/zwww/p6emrV6++aOkvpfTEiROEELOmQ/+Nr1XX9YyMjPT09AMHDvxdrADXGGOwEByAc0kiAU+o5rPh9nOBqSbXLjAdnAm2z15zrpnK3PEXqO3i4x79fv9TTz310ksvJSUlGaWbpusglNLbbrvNUvpB1lm+fHmbNm2MBhhGY2RN05KTk4cMGVK9enWL7BWroev6qVOntmzZsmDBgsOHD8fExFw0qRwX26NHjxYtWsTHx18H2W06tTPGcnJyjh49unTp0q+//trv90eFf43fDAQCzzzzzAsvvJCUlHTRkTJXDlVVT5w4sXbt2o8++ujs2bPGuJv86d2qqhYpUmTgwIE1a9Z0u90FvBqhUGj//v1ffvnlqlWrPB4PpmxGUZFhlnXt2vXxxx8vWrSopY5f63D27Nmff/556dKl69ev13U9qpmmIAbOqET9nuDz89Vaz0MgF6h5t5fp4IiVf//RPfUhpgVAdgBnlyIGPHNer9ftdsfHx0e6Gk3Xo91u9xtvvIHtGSzKFg0EAs2bN9+8eXP+hGi8z+FwuHjx4pd/+g175Rhj2dnZwWDQ4XBgsO5SBj7WiMTHx+PJv/7e24K/TZ/Ph1VseCwv5SaKPL0F9FPrun7u3DlN09xut6IolxFYSL1+v79o0aJRzcavYaXBYDA7O5tzHhMToyjKZXpNR73Wwojs7GyfzydJktvtjmrdKoiBAwHGdSLZg12XaWXrQMhzfu6CWZ+v2GLfe17a+ZnujI9whbHLWI66rmPRrEVCBMtT77///nXr1qGLw4pOn3Pnzn355ZcvNTgXjSFVVS+/xutcfnlVQgR97leiZGER8t+ojhXQaEAvGb7Zv1wpnt6CP1SWZfy0v7wF+A1VVS14xT4+12hLcxO/Vvz+WCHx91IC4gb0GxDQVbDHcZsbuKk9MLgOrnjlh09sOxerrrgrjI9gCNFcR23+AyHLcmxsrBVuHGNy5+jRo6MqVKMEKzqm//Ki3rDEgDmLV/IlrUgmuf6us+t/eq+QYDDwjjxtygG+8j0p7K/V6vE7hZkYOCeUAiFEDZoacwagCvFlOtdOZpLCiQxcv3KhY7UbhHP+1FNP2Ww2K7KwCSEzZsyIqlC9tpXesI6Xq/1ihc6DdN12plA/95/zWq3GDceunHCQbODPls4eoUQ2x2AgFDijssv53ftw+L+60w1MBWARP3+nZyAYDFaqVOmZZ54x3VeD5sLmzZvnzJlz0RDlTQMTG5ILCAjcmGYXAS0k//wlKWgBnSEgNWJz0DMH6OaZ4IoFdgOpFdidsUmTJvHx8VZ0UQWAKVOmZGZm2u12ITQFBAQKIzGQ8/JMcdC9y+i+FeCMBxP0XE5ku7xuMjlziMsOztmNslpCkAxq1KgBV+w4vnJzAZtOf/XVVzjqQBjaAgIChdJiIJwCcCLbIByQ1oyFQDbIChRElHMGikv+ZY2yaxFxJVItfEOtV9d1u92emJgIFgxRycvLGzVqFPb8uhFSHQQEBAQxFIAbmM4dMfTId9J3M0FxFtShxHR5zXgayAEq3TjmQiQ3+P1+E2vr4UJ0Yd68ebt27cLpkuKsCwgIFGJiuMANRCYu97oZ9PRecLgp069KnSY40JlzcMbLOz+RDm9kthjOVH4judkx+15V1V9//dXEkZboRDp16tTEiRP/ltaMAgICghis4QZgXLHRnJP21ZOBafzq3SwcOEgKeM84vhlDtDAQAjeeucAYUxRl6dKlXq/XxNGAjLExY8YcO3Ysf6czAQEBgctDstvtN+yX4xy4pNhO7dGTK+ql7wU1dDWjPQnRw9zmsK9727Z9MXPFEs5uyDVyu91+5MiRpKSkBx54oOAtMfATvv/++1dffRVnC4tTLiAgcJNYDABACOcS5XrIuXE28WeCJF1FP1euc2esdOaAa807zG4Hzm7UNRIAsNvtb7/99vHjx02JEmuaNmrUKKyVE8QgICBwUxEDcADguuKQftus7PgU7C64YqFJiEQYcax9m/vPcdlBbmDxyBhzu92//fbbmDFjCt7sjFK6ZMmSb7/99m/s2SsgIFCocUO7kgDrGggBXYUz+9TKzcFdHJgGF403kIgfrstKnH3PN/SrQczuAsZv8NIuzrnNZvvxxx8feOCBcuXKXdskNWSUzMzMTp06ZWVlybIszAUBAYGbzmIwdGqbQ/7joG39v4kk0yvxJlEJgrl049ugq2DaQFBriUGW5WAwOGLECJ/Pd212A0YXZs+evXv3bpfLJWLOAgICN6fF8H/IMj21S7+jIUm8nbPwRYwG4w+YBo5YefsnyqYZXFLO2xI3fDcIxpjD4Thw4ECJEiXq1KlztVForKA+ePBgr169cCi8ONwCAgI3s8UAAEBtNJhnWzUGUFxeSqHmDGQHzT1l2/AO6CqhEoFCIyIZYxiFPnr06DVM6qCUTpgw4fjx4w6HQziRBAQE/gEWAwCXFXpmH5S4W7/1PlADF0ldJQBMB1es8+vRyo7FzOk2+KOwaNA2m+3kyZOhUKhFixbG4Pi/hKZpkiRt2rRp4MCBdrtdOJEEBAT+KcQAhABjNOsIr/okU+xA8gUPOANXLDnxoyMjlXMNiFToWjGjQ2nnzp0NGzYsW7bslUSh0TgIhUJdunQ5ePBgAecpCggICBSmaUeEc5Ad9NgP8sZ3iOTKF1HmAAS45vhmPPGcBsVRGL3shBBsxD1mzJhgMAhXNjxHkqTFixdv2rRJpKgKCAj8wyyGC6KTnt7LKz7M45NBj4hCcw1sLmnvcsfKMVyxc7NnG1xPo8Fut//888/lypW77777Lh+FRneT1+vt2LFjdna2oijCXBAQEPgHWQxAgAAHSaHes7ZVo4DK/3clcQ6SjWh+18rxoIU4oYX9xciyPHHixNOnT1+mgRI2ZCWETJo06ZdffhEpqgICAv84i4ETwBQjItvJH7/qpaqwklWJFgIiEc7B7pa3zLd//x6TsQFGIZ7yiA2Ujh8/Tghp1qzZpYwGzjml9MCBA127dgWzx4IKCAgIi6EwGAz8fGUzBwJqwLZyLPHncEIJZ1Rx0nPHbGun6oRwzgAoKeRGA/bJmDNnzvbt2yVJupQpwDkfNWpUVlaWaK8tICDwT7QYIuUhKA6SeRAcsezuh4DJhIDj877SgbVctgEApfJN8G5kWc7Nzf3jjz/atm2bP7cKe+StW7du8ODBoouqgICAIAYgAFyywdHviRxHgx7li37y3qVctgPXgUiESDd+G4wrAUah77777ipVqrA/h9MJIcFgsFevXvv373e5XCIZSUBAwDQBGxsbW1i/OhAGDMJ5AECIDIqDc50TCYgkMQDgnBR6bqCU+v3+qlWrrl27NiYmxrAb0FyYPn16z549ixYtqqqqsBgEBAT+6RYDABAOQCgoTpAdRFLQQiBUwijEebOikMMY4+N0Ohs3boxRaMxEOnPmTPfu3X0+n6IoIhlJQEDATJW0EAtNAgCcMJ0wHTg736Gbc8I5JzeDuYDAKPS0adN++uknSqmmabquE0LGjx9/4MABp9OpaZowFwQEBITFcAkb4iZtKSrLclZWVlZW1lNPPUUppZR+8cUXaWlpGHM2zAXRUVVAQEAQwz8FnHOn07l79+7ExMSyZctu2LCha9euoVBIUZTImLMgBgEBAXOU7MIbfP5nvSdCMOB86623njx50u/3OxwOXdcjnUiCGAQEBAQx/OO4gXMeCoVsNhsWOWNLDEEMAgIC5kIWW1BYgMlI2FVb8IGAgIAgBgHIbyIIVhAQELACou2agICAgIAgBgEBAQEBQQwCAgICAoIYBAQEBAQEMQgICAgICGIQEBAQEBDEICAgICAgiEFAQEBAQBCDgICAgIAgBgEBAQEBQQwCAgICAoIYBAQEBAQEMQgICAgIFBr8DxxwT//jF4LTAAAAAElFTkSuQmCC" alt="ITGeeks"></span></div>
+      <span>Website audit · <a href="https://www.valkaraw.com/">valkaraw.com</a></span>
+    </div></footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var links={};
+  document.querySelectorAll('.toc a').forEach(function(a){links[a.getAttribute('href')]=a;});
+  var targets=document.querySelectorAll('[data-spy]');
+  function clear(){document.querySelectorAll('.toc a.active').forEach(function(x){x.classList.remove('active');x.removeAttribute('aria-current');});
+                    document.querySelectorAll('.toc a.active-parent').forEach(function(x){x.classList.remove('active-parent');});}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var l=links['#'+e.target.id]; if(!l)return;
+      clear(); l.classList.add('active'); l.setAttribute('aria-current','true');
+      var pp=e.target.getAttribute('data-part');
+      if(pp&&links[pp]) links[pp].classList.add('active-parent');
+    });
+  },{rootMargin:'-15% 0px -75% 0px',threshold:0});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>
